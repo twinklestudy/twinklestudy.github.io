@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinkle Study</title>
+<meta name="claude:search" content="Twinkle Study: a cheerful self-study English website for office communication, from beginner (A1) to B2, in sunny yellow with soft pink and blue accents, rounded cute fonts and a fluffy yellow cat mascot called Sunny who pops up with stickers that react to your answers and scores. A learning journey page records what you learn in each skill every day, compares today with yesterday and this week with last week, and shows a heatmap and a winding road of milestones. Sections: a 820-word list with word families and levels A1 to B2, everyday activity phrases, a picture dictionary with numbered scene drawings, 74 grammar units with typed exercises and find-the-mistake, collocations with English and Vietnamese meanings, reading with tap-a-word meanings and My words, listening with dictation, gap-fill and choose-the-sentence, pronunciation with an IPA chart and microphone check, voice conversation with an AI colleague, TOEIC and IELTS style writing with AI scoring and a chat bot, and level tests per skill. Similar to a language learning app with flashcards, quizzes and dictation. Grammar units explain each point step by step for beginners: when to use it, how to make it, clue words, common mistakes and a Vietnamese explanation. Pronunciation shows an animated mouth video for each of the 44 sounds.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fffbea;--y:#ffe27a;--y2:#fff3c4;--y3:#ffd23f;--pink:#ffd9e3;--blue:#d8ecff;--ink:#3b2f2a;--soft:#7a6656;--acc:#ffc93c;--accink:#3b2f2a;--pk:#d94f7c;--bacc:#2f6fc4;--card:#fff;--line:#f4e3ad;--ok:#1f8f5f;--bad:#d23a55;--shadow:0 8px 24px #c99a1a22}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1913;--y:#4a3c14;--y2:#2c2517;--y3:#ffd23f;--pink:#4a2c38;--blue:#22344d;--ink:#fbf3df;--soft:#cdbb9d;--acc:#ffc93c;--accink:#2a2212;--pk:#ff8db0;--bacc:#8cc0ff;--card:#28221a;--line:#463a22;--ok:#6ad3a0;--bad:#ff8a9b;--shadow:0 8px 24px #0006}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1913;--y:#4a3c14;--y2:#2c2517;--y3:#ffd23f;--pink:#4a2c38;--blue:#22344d;--ink:#fbf3df;--soft:#cdbb9d;--acc:#ffc93c;--accink:#2a2212;--pk:#ff8db0;--bacc:#8cc0ff;--card:#28221a;--line:#463a22;--ok:#6ad3a0;--bad:#ff8a9b;--shadow:0 8px 24px #0006}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Quicksand,"Segoe UI",system-ui,sans-serif;font-weight:600;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Quicksand,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 .8em;max-width:72ch}
+a{color:var(--bacc)}
+.band{padding:clamp(22px,4vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--y);position:sticky;top:0;z-index:6;box-shadow:0 2px 0 var(--line)}
+.top{display:flex;align-items:center;gap:8px 14px;padding:8px max(4vw,16px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;white-space:nowrap;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo svg{width:40px;height:40px}
+nav{display:flex;gap:4px;flex-wrap:wrap;order:3;width:100%}
+nav a{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;min-height:40px;background:#ffffff80}
+:root[data-theme=dark] nav a{background:#00000033}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav a{background:#00000033}}
+nav a svg{width:22px;height:22px;flex:none}
+nav a.on{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--y3)}
+.vt{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.vt input{width:20px;height:20px;accent-color:var(--pk)}
+:focus-visible{outline:3px solid var(--bacc);outline-offset:2px}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer;background:var(--acc);color:var(--accink)}
+button.ghost{background:var(--blue);color:var(--ink)}
+button.soft{background:var(--pink);color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.sp{background:var(--blue);color:var(--bacc);width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sp svg{width:22px;height:22px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chip{background:var(--card);color:var(--ink);border:2px solid var(--line);min-height:40px;padding:6px 14px}
+.chip.on{background:var(--y3);border-color:var(--y3);color:#3b2f2a}
+.tabs{display:flex;gap:6px;background:var(--y2);padding:6px;border-radius:999px;width:max-content;max-width:100%;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:transparent;color:var(--ink);display:flex;align-items:center;gap:6px}
+.tabs button svg{width:20px;height:20px}
+.tabs button.on{background:var(--card);box-shadow:var(--shadow)}
+@media(max-width:600px){.tabs{border-radius:22px}}
+.muted{color:var(--soft);font-size:14px}
+input[type=text],input[type=search],textarea,select{font:inherit;font-size:16px;font-weight:600;width:100%;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+select{width:auto;max-width:100%}
+textarea{min-height:110px;resize:vertical}
+.vi{color:var(--pk);font-weight:700}
+.vi2{color:var(--pk);font-weight:700}
+body:not(.showvi) .vi{display:none}
+.ex{font-size:15px;color:var(--soft);margin:8px 0}
+.fam{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fam span{background:var(--blue);border-radius:999px;padding:2px 10px;font-size:14px}
+.fam i{font-style:normal;color:var(--pk);font-weight:700}
+.known{border-color:var(--ok)}
+.lvl{font-size:12px;font-weight:700;background:var(--y2);color:var(--ink);border:1.5px solid var(--y3);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.lvl.A1{background:#e3f6e8;border-color:#7fd19a;color:#22603a}.lvl.A2{background:#e3efff;border-color:#8cb8f0;color:#244f8a}.lvl.B1{background:#fff0d6;border-color:#f0b45a;color:#7a4b06}.lvl.B2{background:#ffe3ec;border-color:#f095b3;color:#8a2346}
+.q{padding:12px 0;border-bottom:2px dashed var(--line)}
+.q:last-of-type{border:0}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opt{background:var(--y2);color:var(--ink);text-align:left}
+.opt.right{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);color:#fff}
+.score{display:flex;align-items:center;gap:12px;background:var(--y2);border-radius:20px;padding:12px 16px;margin-top:12px;font-weight:700;flex-wrap:wrap}
+.score b{font-family:"Baloo 2",sans-serif;font-size:30px;color:var(--pk)}
+.side{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.side{grid-template-columns:minmax(0,1fr)}.list{max-height:260px}}
+.list{max-height:78vh;overflow-y:auto;padding-right:4px}
+.list h4{margin:12px 0 6px;font-size:14px;color:var(--soft);display:flex;gap:6px;align-items:center}
+.list button{display:flex;gap:6px;align-items:center;width:100%;text-align:left;margin-bottom:6px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;min-height:40px;padding:6px 12px}
+.list button.on{background:var(--y);border-color:var(--y3)}
+.list .tick{color:var(--ok);margin-left:auto;font-size:13px}
+.form{background:var(--y2);border-radius:14px;padding:8px 14px;margin:6px 0;font-weight:700}
+.ref{display:flex;gap:10px;align-items:center;background:var(--blue);border-radius:16px;padding:10px 14px;margin:10px 0}
+.ref svg{width:26px;height:26px;flex:none;color:var(--bacc)}
+.chat{display:flex;flex-direction:column;gap:10px;height:min(55vh,480px);overflow-y:auto;background:var(--y2);border-radius:22px;padding:14px}
+.msg{max-width:88%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;line-height:1.5}
+.msg.me{align-self:flex-end;background:var(--y3);color:#3b2f2a;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}
+.fix{display:block;margin-top:8px;padding-top:8px;border-top:2px dashed #3b2f2a33;font-size:14px}
+.fix b{color:#16613f}
+.compose{display:flex;gap:8px;margin-top:10px;align-items:flex-end}
+.compose textarea{min-height:52px;height:52px}
+.mic.live{background:var(--bad);color:#fff}
+.bigmic{width:84px;height:84px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.bigmic svg{width:40px;height:40px}
+.bigmic.live{background:var(--bad);color:#fff}
+.bar{height:12px;border-radius:999px;background:var(--y2);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--y3);border-radius:999px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pic{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 8px;text-align:center;cursor:pointer;color:var(--ink);display:block;width:100%;min-height:auto}
+.pic .e{display:flex;justify-content:center;margin-bottom:4px}
+.npic{flex:none;display:inline-block;vertical-align:middle}
+.pic b{display:block;font-size:17px}
+.pic:hover{border-color:var(--y3)}
+.scene{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.scene{grid-template-columns:minmax(0,1fr)}}
+.scene svg{width:100%;height:auto;display:block;border-radius:20px;border:2px solid var(--line)}
+.scene .num{cursor:pointer}
+.scene .num circle{fill:#3b2f2a;stroke:#fff;stroke-width:3}
+.scene .num text{fill:#fff;font:800 15px "Baloo 2",sans-serif;text-anchor:middle;pointer-events:none}
+.scene .num.hot circle{fill:var(--pk)}
+.slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.slist button{display:flex;gap:8px;align-items:center;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;min-height:40px;padding:4px 10px;text-align:left}
+.slist button b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#3b2f2a;color:#fff;font-size:13px;flex:none}
+.slist button.hot{border-color:var(--pk)}
+.dic{font-size:20px;line-height:1.9;margin:14px 0;min-height:40px;word-spacing:3px}
+.dic .ok{color:var(--ok)}
+.dic .no{color:var(--bad);letter-spacing:2px}
+.gap{display:inline-block;width:auto;min-width:90px;max-width:180px;padding:4px 10px!important;border-radius:10px!important;font-size:18px!important;margin:0 2px}
+.gap.ok{border-color:var(--ok)!important;background:#e3f6e8}
+.gap.no{border-color:var(--bad)!important}
+.hl{background:var(--y);border-radius:10px;padding:1px 6px}
+.coll{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
+.coll:last-child{border:0}
+.en{color:var(--bacc);font-weight:700}
+.timer{font-family:"Baloo 2",sans-serif;font-size:26px;color:var(--bacc)}
+footer{background:var(--y2);text-align:center;padding-bottom:110px!important}
+.note{font-size:13px;color:var(--soft)}
+kbd{background:var(--blue);border-radius:6px;padding:0 6px;font:inherit;font-size:13px}
+.icon{width:26px;height:26px;flex:none}
+.sechead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sechead .bub{width:54px;height:54px;border-radius:18px;background:var(--y);display:flex;align-items:center;justify-content:center;flex:none}
+.sechead .bub svg{width:32px;height:32px}
+.sechead h2{margin:0}
+/* journey */
+.hero{background:radial-gradient(circle at 85% 20%,var(--y) 0,transparent 55%),linear-gradient(160deg,var(--y2) 0%,var(--bg) 70%)}
+.herog{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:820px){.herog{grid-template-columns:minmax(0,1fr)}}
+.say{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:var(--shadow);font-size:17px;margin:0 0 14px}
+.hmas{display:flex;align-items:flex-end;gap:12px}
+.hmas .mbig{width:150px;flex:none}
+@media(max-width:520px){.hmas .mbig{width:110px}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--card);border-radius:20px;padding:12px 14px;border:2px solid var(--line)}
+.stat b{display:block;font-family:"Baloo 2",sans-serif;font-size:30px;line-height:1}
+.stat span{font-size:14px;color:var(--soft)}
+.road{background:var(--card);border-radius:28px;padding:10px;box-shadow:var(--shadow);border:2px solid var(--line)}
+.road svg{width:100%;height:auto;display:block}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.skill{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px}
+.skill .hd{display:flex;align-items:center;gap:8px;font-weight:700}
+.skill .hd svg{width:26px;height:26px}
+.skill .nums{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}
+.skill .nums b{font-family:"Baloo 2",sans-serif;font-size:32px;line-height:1}
+.up{color:var(--ok);font-weight:800}.down{color:var(--bad);font-weight:800}.same{color:var(--soft);font-weight:800}
+.wkrow{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center;padding:6px 0}
+@media(max-width:520px){.wkrow{grid-template-columns:100px minmax(0,1fr) 56px}}
+.wkbars i{display:block;height:11px;border-radius:999px;margin:3px 0;min-width:3px}
+.wkbars .lw{background:#c9bba5}.wkbars .tw{background:var(--y3)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,minmax(0,1fr));gap:4px;overflow-x:auto;padding-bottom:4px}
+.heat i{width:16px;height:16px;border-radius:5px;background:var(--y2);display:block}
+.heat i.h1{background:#ffe9a3}.heat i.h2{background:#ffd23f}.heat i.h3{background:#f0a500}.heat i.h4{background:#c97a00}
+.legend{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--soft);margin-top:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.learned{list-style:none;padding:0;margin:0;max-height:320px;overflow-y:auto}
+.learned li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:2px dashed var(--line)}
+.learned li:last-child{border:0}
+.learned svg{width:22px;height:22px;flex:none;margin-top:1px}
+.mile{display:flex;gap:10px;align-items:center}
+.tt{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}.tt th,.tt td{border-bottom:2px dashed var(--line);padding:6px 8px;text-align:left;vertical-align:middle}.tt th{background:var(--y2)}.tt td .sp{width:34px;height:34px;min-height:34px}
+/* steps */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:2px dashed var(--line)}
+.steps li:last-child{border:0}
+.steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.order button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px}
+.order button.done{background:#e3f6e8;border-color:var(--ok);color:#1f5a3a}
+.order button.shake{border-color:var(--bad)}
+.unitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.unitgrid button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:20px;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 14px}
+
+/* reading */
+.rtext{font-size:18px;line-height:1.8;white-space:pre-wrap}
+.rtext .w{cursor:pointer;border-radius:6px}
+.rtext .w:hover{background:var(--y)}
+.rtext .w.sel{background:var(--y3);color:#3b2f2a}
+.pop{background:var(--card);border:2px solid var(--y3);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);margin:10px 0}
+.ipa{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.ipa button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;padding:8px 4px;min-height:84px}
+.ipa button b{font-size:26px;font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;line-height:1.1}
+.ipa button span{font-size:14px;color:var(--soft)}
+.ipa button:hover,.ipa button.hot{border-color:var(--y3);background:var(--y2)}
+.chartbox{background:var(--y2);border-radius:16px;padding:12px;margin:10px 0}
+.chartbox .cr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.chartbox .cb i{display:block;height:12px;border-radius:999px;margin:2px 0}
+.myw{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:2px dashed var(--line)}
+.testhist{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:8px}
+.testhist i{flex:1;max-width:28px;background:var(--y3);border-radius:8px 8px 3px 3px;min-height:4px}
+/* mascot */
+.buddy{position:fixed;right:14px;bottom:14px;z-index:20;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.buddy .bb{pointer-events:auto;width:76px;height:76px;padding:0;background:transparent;border-radius:50%;min-height:auto}
+.buddy .bb svg{width:100%;height:100%}
+.buddy .bt{pointer-events:auto;max-width:min(260px,70vw);background:var(--card);border:2px solid var(--y3);border-radius:18px 18px 4px 18px;padding:10px 14px;box-shadow:var(--shadow);font-size:15px;opacity:0;transform:translateY(8px) scale(.95);transition:.25s;margin-bottom:46px}
+.buddy .bt.show{opacity:1;transform:none}
+@media(max-width:600px){.buddy .bb{width:58px;height:58px}}
+.mstar .eye{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .mstar .body{transform-box:view-box;transform-origin:100px 185px;animation:float 3.2s ease-in-out infinite}
+ .mstar .eye{animation:blink 4.5s infinite}
+ .mstar .spark{animation:twinkle 2.4s infinite}
+ .mstar .spark.s2{animation-delay:1.2s}
+ .mstar.cheer .body{animation:jump .7s ease}
+ .mstar.oops .body{animation:wob .6s ease}
+ @keyframes float{50%{transform:translateY(-6px) rotate(-3deg)}}
+ @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+ @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+ @keyframes jump{30%{transform:translateY(-26px) rotate(12deg) scale(1.08)}60%{transform:translateY(0) rotate(-6deg)}100%{transform:none}}
+ @keyframes wob{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+ .bigmic.live{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 14px #d23a5533}}
+ button:active{transform:scale(.96)}
+ .pop-in{animation:popin .35s ease}@keyframes popin{from{transform:scale(.9);opacity:0}}
+ .order button.shake{animation:shk .3s}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+}
+.mstar .spark{transform-box:fill-box;transform-origin:center}
+.tstar{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.tstar.new{animation:twinkle 1.8s infinite}.tree-grow{animation:popin .6s ease}}
+#roadSvg{width:100%;height:auto;max-height:260px;border-radius:18px;overflow:hidden}
+.mstar.oops .mouth-ok{display:none}.mstar:not(.oops) .mouth-oops{display:none}
+.gd{margin:10px 0}.gd-step{display:flex;align-items:center;gap:10px;margin:18px 0 6px}.gd-step h3{margin:0}.gd-n{width:30px;height:30px;border-radius:50%;background:var(--y,#ffd84d);display:grid;place-items:center;font-weight:800;flex:none}.gd-use li{margin:6px 0;line-height:1.55}.gd-pat{font-family:ui-monospace,Menlo,monospace;color:#3a5bd9;font-weight:700}.gd-sig{background:#fff7d6;border:2px dashed #f3c94b;border-radius:14px;padding:10px 14px;line-height:1.5}.gd-mist{display:flex;flex-wrap:wrap;gap:8px 18px;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid #f1e3b0;margin:6px 0}.gd-bad{color:#d0455b;text-decoration:line-through}.gd-good{color:#2f9a5b;font-weight:700}.gd-vi{margin-top:14px;background:#eef4ff;border-radius:14px;padding:10px 14px}.gd-vi summary{cursor:pointer;font-weight:700}.gd-vi p{line-height:1.6;margin:8px 0 2px}
+.mv{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:16px;align-items:start;margin-top:10px}.mvbox{background:#fff8e1;border-radius:20px;padding:10px;border:2px solid #ffe08a}.mouthsvg{width:100%;display:block}.mvtrack{height:6px;background:#ffeeb5;border-radius:9px;margin:4px 6px 8px;overflow:hidden}.mvtrack i{display:block;height:100%;width:0;background:#f5b700}.mvrow{display:flex;gap:10px;padding:6px 10px;border-radius:10px;background:#f4f7ff;margin:4px 0}.mvrow span{min-width:92px}@media(max-width:640px){.mv{grid-template-columns:1fr}}
+.stk{position:fixed;left:50%;bottom:24px;z-index:30;transform:translate(-50%,40px) scale(.6);opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.stk.show{opacity:1;transform:translate(-50%,0) scale(1)}.stk .stk-svg{width:min(190px,46vw);height:auto;animation:stkb 1.2s ease-in-out infinite}
+.stk-t{margin-top:-6px;background:#fff;border:3px solid #ffd447;border-radius:999px;padding:8px 18px;font-weight:800;font-size:17px;box-shadow:0 6px 18px #d9a40033;text-align:center;max-width:80vw}
+@keyframes stkb{50%{transform:translateY(-8px) rotate(-3deg)}}
+.buddy .bb.big{transform:scale(1.35);transform-origin:bottom right;transition:transform .2s}.buddy .bb{transition:transform .2s}
+@media (prefers-reduced-motion:reduce){.stk .stk-svg{animation:none}}
+.reslinks{background:#fff;border:2px solid #ffe08a;border-radius:18px;padding:10px 14px;margin:10px 0}.reslinks summary{cursor:pointer;font-weight:800}.resgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}.resgrid a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:#fff8e1;text-decoration:none;color:inherit}.resgrid a:hover{background:#ffefb0}.resgrid span{font-size:13px;color:#8a7a60}
+#treeSvg{display:block;height:min(40vh,290px);width:auto;max-width:100%;margin:0 auto;border-radius:18px;overflow:hidden}#treeNote{font-size:15px}.herog .road p.muted{font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="#home" id="logo">Twinkle Study</a><label class="vt"><input type="checkbox" id="viToggle"> Vietnamese hints</label><nav id="nav"></nav></div></header>
+<main>
+
+<section class="view" id="v-home">
+ <div class="band hero"><div class="wrap herog">
+  <div>
+   <div class="hmas"><div class="mbig" id="heroMascot"></div><div class="say" id="heroSay"></div></div>
+   <h1 id="heroTitle">Your English journey</h1>
+   <p>Every word, sentence and chat you do is recorded here, so you can see your effort grow day by day.</p>
+   <div class="row"><button id="goNext">Continue learning</button><button class="ghost" onclick="location.hash='test'">Take a test</button></div>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="road"><h3 style="margin:6px 8px 2px">My star tree</h3><svg id="treeSvg" viewBox="-80 30 560 370" role="img" aria-label="Star tree"></svg><p id="treeNote" style="margin:4px 8px 2px"></p><p class="muted" style="margin:0 8px 4px">Finish any exercise to earn a star: gold for 80% or more, silver for the rest. The tree grows as you learn.</p></div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><div class="road"><h3 style="margin:6px 8px 2px">My journey road</h3><svg id="roadSvg" viewBox="0 0 1000 230" role="img" aria-label="Journey road with milestones"></svg><p class="muted" id="roadNote" style="margin:6px 8px 2px"></p></div></div></div>
+ <div class="band"><div class="wrap">
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Today vs yesterday</h2><span class="muted" id="todayDate"></span></div>
+  <p class="muted">Points for each skill: one point for each word, right answer, sentence or message. A green arrow means you did more than yesterday.</p>
+  <div class="cmp" id="cmpDay"></div>
+ </div></div>
+ <div class="band" style="background:var(--y2)"><div class="wrap g2">
+  <div class="card">
+   <h2>This week vs last week</h2>
+   <p class="muted" id="wkSum"></p>
+   <div id="cmpWeek"></div>
+   <div class="legend"><i style="background:#c9bba5"></i> last week <i style="background:var(--y3);margin-left:10px"></i> this week</div>
+  </div>
+  <div class="card">
+   <h2>Study days</h2>
+   <p class="muted">The last 12 weeks. Darker means more points that day.</p>
+   <div class="heat" id="heat"></div>
+   <div class="legend">Less <i style="background:var(--y2)"></i><i style="background:#ffe9a3"></i><i style="background:#ffd23f"></i><i style="background:#f0a500"></i><i style="background:#c97a00"></i> More</div>
+   <h3 style="margin-top:18px">Test results</h3>
+   <div id="testHist"></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap g2">
+  <div class="card"><h2>What I learned today</h2><ul class="learned" id="lToday"></ul></div>
+  <div class="card"><h2>Yesterday</h2><ul class="learned" id="lYest"></ul></div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><div class="card">
+  <h2>Best scores</h2><p class="muted">Your best result in each lesson. Try again any time to beat it.</p><div class="grid" id="scoreList"></div>
+ </div></div></div>
+</section>
+
+<section class="view" id="v-vocab"><div class="band"><div class="wrap">
+ <div class="sechead"><div class="bub" data-ic="vocab"></div><h2>Vocabulary</h2></div>
+ <div class="tabs" id="vTabs"><button class="on" data-vtab="list"><span data-ic="list"></span>Word list</button><button data-vtab="every"><span data-ic="sun"></span>Everyday activities</button><button data-vtab="pics"><span data-ic="image"></span>Picture dictionary</button><button data-vtab="my"><span data-ic="heart"></span>My words</button></div>
+ <div id="vList">
+  <p>Each word shows its family: noun (n), verb (v), adjective (adj), adverb (adv). Choose a level and a topic, tap the speaker to listen, and mark the words you know.</p>
+  <div class="row" style="margin-bottom:8px"><div class="chips" id="vLv" style="margin:0"></div><select id="vTopic" aria-label="Topic"></select></div>
+  <input type="search" id="vSearch" placeholder="Search a word...">
+  <p class="muted" id="vCount" style="margin-top:8px"></p>
+  <div class="grid" id="vBody"></div>
+  <div class="row" style="justify-content:center;margin-top:12px"><button class="ghost" id="vMore" hidden>Show more words</button></div>
+  <div class="card" style="margin-top:22px"><h3>Practice: complete the sentence</h3><div id="vQuiz"></div></div>
+ </div>
+ <div id="vEvery" hidden>
+  <p>Learn phrases for the things you do every day, step by step. Listen, then put the steps in order.</p>
+  <div class="chips" id="eSec"></div>
+  <div class="unitgrid" id="eUnits"></div>
+  <div class="g2" style="margin-top:18px;align-items:start" id="eBody"></div>
+ </div>
+ <div id="vPics" hidden>
+  <p>Tap a number in the picture or a word in the list to hear it.</p>
+  <div class="chips" id="pTopics"></div>
+  <div id="pBody"></div>
+  <div class="card" style="margin-top:22px"><h3 id="pQTitle">Practice</h3><div id="pQuiz"></div></div>
+ </div>
+ <div id="vMy" hidden>
+  <p>Words you saved while reading. Review them here and practise.</p>
+  <div class="card" id="myList"></div>
+  <div class="card" style="margin-top:16px"><h3>Practice: what does it mean?</h3><div id="myQuiz"></div></div>
+ </div>
+</div></div></section>
+
+<section class="view" id="v-grammar"><div class="band"><div class="wrap side">
+ <div class="list" id="gList"></div>
+ <div class="card" id="gBody"></div>
+</div></div></section>
+
+<section class="view" id="v-colloc"><div class="band"><div class="wrap">
+ <div class="sechead"><div class="bub" data-ic="colloc"></div><h2>Collocations</h2></div>
+ <p>Words that go together. Each one has an English meaning (blue) and a Vietnamese meaning (pink).</p>
+ <div class="side"><div class="list" id="cList"></div><div class="card" id="cBody"></div></div>
+</div></div></section>
+
+<section class="view" id="v-reading"><div class="band"><div class="wrap">
+ <div class="sechead"><div class="bub" data-ic="reading"></div><h2>Reading</h2></div>
+ <p>Tap any word to see its meaning and save it to My words. Skills to practise: <b>skim</b> for the main idea, <b>scan</b> for numbers and names, and <b>guess</b> new words from the sentence.</p>
+ <div class="chips" id="rLv"></div>
+ <div class="chips" id="rTabs"></div>
+ <div class="g2" style="align-items:start"><div class="card" id="rText"></div><div><div class="card" id="rSkill" style="margin-bottom:14px"></div><div class="card" id="rQuiz"></div></div></div>
+</div></div></section>
+
+<section class="view" id="v-listening"><div class="band"><div class="wrap">
+ <div class="sechead"><div class="bub" data-ic="listening"></div><h2>Listening</h2></div>
+ <div class="tabs" id="lTabs"><button class="on" data-lm="dict"><span data-ic="pencil"></span>Dictation</button><button data-lm="gap"><span data-ic="gap"></span>Gap-fill</button><button data-lm="choose"><span data-ic="check"></span>Choose the sentence</button></div>
+ <p id="lHelp"></p>
+ <div class="side"><div class="list" id="dList"></div><div class="card" id="dBody"></div></div>
+</div></div></section>
+
+<section class="view" id="v-pron"><div class="band"><div class="wrap">
+ <div class="sechead"><div class="bub" data-ic="pron"></div><h2>Pronunciation</h2></div>
+ <div class="tabs" id="prTabs"><button class="on" data-pt="ipa"><span data-ic="abc"></span>44 sounds</button><button data-pt="prac"><span data-ic="mic"></span>Practice</button></div>
+ <div id="prIpa"><p>Tap a sound to hear its key word and examples. Start with the sounds that are hard for Vietnamese speakers: /θ/ /ð/ /ʃ/ /ʒ/ and final sounds.</p><details class="reslinks" open><summary>📌 Video links to review later</summary><div class="resgrid"><a href="https://www.bbc.co.uk/learningenglish/english/features/pronunciation" target="_blank" rel="noopener"><b>▶ BBC Learning English: pronunciation</b><span>Short videos with a teacher for each sound</span></a><a href="https://www.youtube.com/@rachelsenglish" target="_blank" rel="noopener"><b>▶ Rachel's English (YouTube)</b><span>American English, close-up mouth videos</span></a><a href="https://soundsofspeech.uiowa.edu/" target="_blank" rel="noopener"><b>▶ Sounds of Speech (University of Iowa)</b><span>Real mouth video + side-view animation for every sound</span></a><a href="https://youglish.com/" target="_blank" rel="noopener"><b>▶ YouGlish</b><span>Hear any word said by real people in YouTube clips</span></a><a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener"><b>▶ Cambridge Dictionary</b><span>UK and US audio + IPA for every word</span></a></div></details><div id="ipaBox"></div></div>
+ <div id="prPrac" hidden><p>Listen, tap the microphone and say it. The app writes what it heard. If it matches, you said it clearly.</p><p class="muted" id="micNote"></p><div class="chips" id="prChips"></div><div class="card" id="prBody"></div></div>
+</div></div></section>
+
+<section class="view" id="v-speaking"><div class="band"><div class="wrap">
+ <div class="sechead"><div class="bub" data-ic="speaking"></div><h2>Speaking with Emma</h2></div>
+ <p>Emma is a friendly native-speaker colleague (AI). Choose a level and a topic, tap the microphone, speak, then tap again to send. Emma answers out loud and shows you a better way to say it.</p>
+ <div class="chips" id="sLv"></div>
+ <div class="chips" id="sScen"></div>
+ <div class="g2" style="align-items:start">
+  <div><div class="chat" id="sChat"></div>
+   <div class="compose"><textarea id="sIn" placeholder="Your words appear here. You can also type."></textarea><button id="sSend">Send</button></div></div>
+  <div class="card" style="text-align:center">
+   <button class="bigmic" id="sMic" aria-label="Tap to speak"></button>
+   <p id="sState" style="margin:12px auto 4px">Tap to speak</p>
+   <p class="muted" id="sNote"></p>
+   <div class="row" style="justify-content:center"><button class="ghost" id="sRepeat">Repeat Emma</button><button class="ghost" id="sSlow">Slower</button><button class="soft" id="sReport">Get my feedback</button></div>
+   <div id="sFeedback" style="text-align:left;margin-top:14px"></div>
+  </div>
+ </div>
+</div></div></section>
+
+<section class="view" id="v-writing"><div class="band"><div class="wrap">
+ <div class="sechead"><div class="bub" data-ic="writing"></div><h2>Writing</h2></div>
+ <div class="tabs" id="wTabs"><button class="on" data-wtab="test"><span data-ic="pencil"></span>Writing practice</button><button data-wtab="chat"><span data-ic="speaking"></span>Chat with Alex</button></div>
+ <div id="wTest">
+  <div class="side">
+   <div class="list" id="wList"></div>
+   <div class="card">
+    <div id="wPrompt"></div>
+    <textarea id="wIn" style="min-height:240px;margin-top:10px" placeholder="Write here..."></textarea>
+    <div class="row" style="justify-content:space-between;margin-top:8px"><span class="muted" id="wCount">0 words</span><span class="timer" id="wTimer"></span></div>
+    <div class="row" style="margin-top:8px"><button id="wStart" class="ghost">Start timer</button><button id="wSend">Submit for scoring</button></div>
+    <div id="wResult" style="margin-top:16px"></div>
+   </div>
+  </div>
+ </div>
+ <div id="wChat" hidden>
+  <p>Chat about anything, especially work. Alex replies like a colleague and corrects your English below each message.</p>
+  <div class="chips" id="cTopics"></div>
+  <div class="chat" id="cChat"></div>
+  <div class="compose"><textarea id="cIn" placeholder="Type a message in English..."></textarea><button id="cSend">Send</button></div>
+ </div>
+ <p class="muted" id="aiNote"></p>
+</div></div></section>
+
+<section class="view" id="v-test"><div class="band"><div class="wrap">
+ <div class="sechead"><div class="bub" data-ic="test"></div><h2>Tests</h2></div>
+ <p>Choose a skill and a level. The weekly test mixes everything: take it once a week and watch your results on the Journey page.</p>
+ <div class="tabs" id="tSkill"></div>
+ <div class="chips" id="tLv"></div>
+ <div class="row"><button id="tNew">Start a new test</button><span class="muted" id="tInfo"></span></div>
+ <div class="card" style="margin-top:14px" id="tBody"></div>
+</div></div></section>
+</main>
+<footer class="band"><p class="note" style="margin:0 auto">Lessons, pictures and Sunny the star are made for this site, following the topics of the study books in this project. For the book's own grammar exercises, see the Grammar in Use unit shown in each grammar lesson.</p><p class="note" id="saveNote" style="margin:4px auto 0"></p></footer>
+<div class="stk" id="stk" role="status" aria-live="polite"></div><div class="buddy" id="buddy"><div class="bt" id="buddyTalk" role="status" aria-live="polite"></div><button class="bb" id="buddyBtn" aria-label="Sunny the star: tap for a tip"></button></div>
+
+<script src="data/noto.js"></script>
+<script src="data/vocab.js"></script>
+<script src="data/words1.js"></script>
+<script src="data/words2.js"></script>
+<script src="data/words3.js"></script>
+<script src="data/everyday.js"></script>
+<script src="data/picture.js"></script>
+<script src="data/scenes.js"></script>
+<script src="data/grammar.js"></script>
+<script src="data/grammar2.js"></script>
+<script src="data/grammar3.js"></script>
+<script src="data/gx.js"></script>
+<script src="data/colloc.js"></script>
+<script src="data/colloc_en.js"></script>
+<script src="data/dictation.js"></script>
+<script src="data/dict2.js"></script>
+<script src="data/dict3.js"></script>
+<script src="data/texts.js"></script>
+<script src="data/more.js"></script><script src="data/mouth.js"></script><script src="data/sticker.js"></script><script src="data/gdetail1.js"></script><script src="data/gdetail2.js"></script>
+<script src="data/standalone.js"></script><script src="app.js"></script>
+</body>
+</html>
