@@ -4,7 +4,7 @@ const W=window;
 const NOTO=W.NOTO||{},PKW=W.PKW||[];
 const VOC=W.VOCAB||[],W1=W.WORDS1||[],W2=W.WORDS2||[],W3=W.WORDS3||[],EVR=W.EVERY||[],PIC=W.PICS||[],SCE=W.SCENES||[];
 const GRA=W.GRAMMAR||[],GRA2=W.GRAMMAR2||[],GX=(W.GX||[]).concat(W.GX3||[]),COL=W.COLL||[],CEN=W.COLL_EN||[];
-const DIC=(W.DICT||[]).concat(W.DICT2||[],W.DICT3||[]),READ=W.READ||[],READ2=W.READ2||[],WRI=W.WRITE||[],SCN=W.SCEN||[],PRO=W.PRON||[],IPA=W.IPA||[];
+const DIC=(W.DICT||[]).concat(W.DICT2||[],W.DICT3||[]).map(d=>/IELTS/.test(d.c||"")?Object.assign({},d,{c:"Forms and details"}):d),READ=W.READ||[],READ2=(W.READ2||[]).map(r=>Object.assign({},r,{t:r.t.replace(/^IELTS: /,""),k:String(r.k||"").replace(/^IELTS /,"")})),WRI=(W.WRITE||[]).filter(w=>!/IELTS/.test((w.x||"")+(w.k||""))),SCN=(W.SCEN||[]).filter(x=>!/IELTS/.test(x.t+(x.d||""))),PRO=W.PRON||[],IPA=W.IPA||[];
 const LV=["A1","A2","B1","B2"];
 const GLV={Basics:"A1",Present:"A1",Questions:"A1",Sentences:"A1",Past:"A2",Future:"A2","Modal verbs":"A2",Comparing:"A2","Present perfect":"B1","Verb patterns":"B1"};
 const TOP=[...VOC.map(t=>({t:t.t.replace(/^IELTS: /,""),w:t.w.map(w=>[w[0],w[1],w[2],w[3],t.l])})),...W1,...W2,...W3];
@@ -43,6 +43,8 @@ listening:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v6H5a1 1 0 0 1-1
 pron:'<path d="M3 12h1M7 8v8M11 4v16M15 8v8M19 10v4M22 12h-1"/>',
 speaking:'<path d="M4 5h16v11H10l-5 4v-4H4z" fill="#d8ecff"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="3"/>',
 writing:'<path d="M4 20l4-1L19 8l-3-3L5 16z" fill="#ffe27a"/><path d="M14 7l3 3M4 20l1-4"/>',
+path:'<path d="M5 21c0-5 14-4 14-10S9 7 9 3" stroke-dasharray="3 3"/><circle cx="9" cy="3" r="1.6" fill="currentColor"/><path d="M3 21h4"/><path d="M15 13l2-2 2 2" fill="#ffe27a"/>',
+toeic:'<rect x="4" y="3" width="16" height="18" rx="3" fill="#d8ecff"/><path d="M8 8h8M8 12h8M8 16h5"/><circle cx="17" cy="17" r="3" fill="#ffe27a"/>',
 test:'<path d="M8 4h8v5a4 4 0 0 1-8 0z" fill="#ffe27a"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4h-4z"/>',
 list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.4"/>',
 sun:'<circle cx="12" cy="12" r="4" fill="#ffd23f"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -90,7 +92,7 @@ function react(ok,name){const n=Date.now();if(n-lastReact<700)return;lastReact=n
 const KEY="hellowork-v1";
 let S={tasks:{},daily:{},words:{},scores:{},days:{},chats:0,vi:false,log:{},learned:{},mins:{},my:{},tests:[],stars:[],last:""};
 try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)S=Object.assign(S,j)}catch(e){}
-["log","learned","mins","my","words","scores","days"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={}});if(!Array.isArray(S.tests))S.tests=[];if(!Array.isArray(S.stars))S.stars=[];
+["log","learned","mins","my","words","scores","days","books","pdone","toeic"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={}});if(!Array.isArray(S.tests))S.tests=[];if(!Array.isArray(S.stars))S.stars=[];
 let docRef=null,dbReady=false,saveT=null;
 function save(){
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
@@ -148,16 +150,17 @@ function quiz(el,key,make,o){
 const opts3=(right,pool)=>{const o=shuffle([right,...shuffle([...new Set(pool.filter(x=>x!==right))]).slice(0,2)]);return [o,o.indexOf(right)]};
 
 /* ===================== nav ===================== */
-const NAV=[["home","Journey"],["vocab","Vocabulary"],["grammar","Grammar"],["colloc","Collocations"],["reading","Reading"],["listening","Listening"],["pron","Pronunciation"],["speaking","Speaking"],["writing","Writing"],["test","Tests"]];
+const NAV=[["path","My path"],["home","Journey"],["vocab","Vocabulary"],["grammar","Grammar"],["colloc","Collocations"],["reading","Reading"],["listening","Listening"],["pron","Pronunciation"],["speaking","Speaking"],["writing","Writing"],["toeic","TOEIC"],["test","Tests"]];
 $("nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-v="${n[0]}">${ic(n[0])}${n[1]}</a>`).join("");
 $("logo").innerHTML=mascot()+"Twinkle Study";
 $("heroMascot").innerHTML=mascot();$("buddyBtn").innerHTML=mascot();
 let curView="home",homeDirty=true;
 function route(){
- const h=(location.hash||"#home").slice(1);const v=NAV.some(n=>n[0]===h)?h:"home";curView=v;
+ const h=(location.hash||"#path").slice(1);const v=NAV.some(n=>n[0]===h)?h:"path";curView=v;
  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
  if(v==="home")renderHome();else{S.last=v;save()}
+ if(v==="path"){renderPath();$("backPath").hidden=true}
  window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
@@ -301,8 +304,33 @@ $("vLv").onclick=e=>{const b=e.target.closest("[data-vl]");if(b){vLv=b.dataset.v
 $("vSearch").oninput=()=>{vShow=48;renderWords()};
 $("vMore").onclick=()=>{vShow+=48;renderWords()};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-known]");if(b){const k=b.dataset.known;S.words[k]=!S.words[k];if(S.words[k]){log("words");learn("vocab","New word: "+k);react(true)}else save();b.textContent=S.words[k]?"Known ✓":"I know it";const c=b.closest(".card");if(c)c.classList.toggle("known",!!S.words[k])}});
-const VT={list:"vList",every:"vEvery",pics:"vPics",my:"vMy"};
-$("vTabs").onclick=e=>{const b=e.target.closest("[data-vtab]");if(!b)return;[...$("vTabs").children].forEach(x=>x.classList.toggle("on",x===b));for(const k in VT)$(VT[k]).hidden=k!==b.dataset.vtab;if(b.dataset.vtab==="my")renderMy()};
+const VT={list:"vList",every:"vEvery",pics:"vPics",my:"vMy",books:"vBooks"};
+$("vTabs").onclick=e=>{const b=e.target.closest("[data-vtab]");if(!b)return;[...$("vTabs").children].forEach(x=>x.classList.toggle("on",x===b));for(const k in VT)$(VT[k]).hidden=k!==b.dataset.vtab;if(b.dataset.vtab==="my")renderMy();if(b.dataset.vtab==="books")renderBooks()};
+
+/* ===================== my books: local PDF reader (file never leaves the device) ===================== */
+const BK={db:null,mem:{},pdf:null,name:"",page:1,zoom:1};
+function bkDB(){return new Promise(res=>{if(BK.db)return res(BK.db);if(BK.noDB)return res(null);setTimeout(()=>{if(!BK.db){BK.noDB=true;res(null)}},1500);try{const r=indexedDB.open("twinkle-books",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>{BK.db=r.result;res(BK.db)};r.onerror=()=>res(null)}catch(e){res(null)}})}
+async function bkPut(name,blob){BK.mem[name]=blob;const db=await bkDB();if(!db)return false;return new Promise(res=>{try{const t=db.transaction("files","readwrite");t.objectStore("files").put(blob,name);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}})}
+async function bkGet(name){if(BK.mem[name])return BK.mem[name];const db=await bkDB();if(!db)return null;return new Promise(res=>{try{const q=db.transaction("files").objectStore("files").get(name);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
+async function bkKeys(){const db=await bkDB();const mem=Object.keys(BK.mem);if(!db)return mem;return new Promise(res=>{try{const q=db.transaction("files").objectStore("files").getAllKeys();q.onsuccess=()=>res([...new Set([...q.result,...mem])]);q.onerror=()=>res(mem)}catch(e){res(mem)}})}
+async function bkDelete(name){delete BK.mem[name];const db=await bkDB();if(db)try{db.transaction("files","readwrite").objectStore("files").delete(name)}catch(e){}}
+function addScript(src){return new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=()=>rej(new Error(src));document.head.appendChild(sc)})}
+async function loadPdfJs(){if(W.pdfjsLib)return W.pdfjsLib;await addScript("lib/pdf.worker.min.js");await addScript("lib/pdf.min.js");try{W.pdfjsLib.GlobalWorkerOptions.workerSrc="lib/pdf.worker.min.js"}catch(e){}return W.pdfjsLib}
+async function renderBooks(){const ks=await bkKeys();if(!S.books)S.books={};
+ $("bkList").innerHTML=ks.length?ks.map(k=>`<button class="chip ${k===BK.name?"on":""}" data-bk="${esc(k)}">📖 ${esc(k.replace(/\.pdf$/i,""))}${S.books[k]?` · p.${S.books[k]}`:""}</button>`).join(""):`<span class="muted">No books yet. Choose a PDF above.</span>`}
+async function bkOpen(name){const blob=await bkGet(name);if(!blob){$("bkNote").textContent="This book is not saved on this device any more. Please choose the file again.";return}
+ $("bkNote").textContent="Opening…";try{const lib=await loadPdfJs();const data=new Uint8Array(await blob.arrayBuffer());BK.pdf=await lib.getDocument({data,isEvalSupported:false}).promise;BK.name=name;if(!S.books)S.books={};BK.page=Math.min(S.books[name]||1,BK.pdf.numPages);$("bkView").hidden=false;$("bkName").textContent=name.replace(/\.pdf$/i,"");$("bkTotal").textContent=BK.pdf.numPages;$("bkNote").textContent="";await bkDraw();renderBooks()}catch(e){$("bkNote").textContent="Sorry, this PDF could not be opened."}}
+let bkBusy=false;
+async function bkDraw(){if(!BK.pdf||bkBusy)return;bkBusy=true;try{const pg=await BK.pdf.getPage(BK.page);const box=$("bkStage").clientWidth-20||700;const v0=pg.getViewport({scale:1});const scale=Math.max(.3,box/v0.width*BK.zoom);const dpr=Math.min(2,W.devicePixelRatio||1);const vp=pg.getViewport({scale:scale*dpr});const c=$("bkCanvas");c.width=vp.width;c.height=vp.height;c.style.width=(vp.width/dpr)+"px";c.style.height=(vp.height/dpr)+"px";await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;$("bkPage").value=BK.page;S.books[BK.name]=BK.page;save()}catch(e){}bkBusy=false}
+$("bkFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){$("bkNote").textContent="Please choose a PDF file.";return}const ok=await bkPut(f.name,f);$("bkNote").textContent=ok?"Saved on this device.":"Opened. (This browser can't keep the file, so choose it again next time.)";e.target.value="";bkOpen(f.name)};
+$("bkList").onclick=e=>{const b=e.target.closest("[data-bk]");if(b)bkOpen(b.dataset.bk)};
+$("bkPrev").onclick=()=>{if(BK.page>1){BK.page--;bkDraw()}};
+$("bkNext").onclick=()=>{if(BK.pdf&&BK.page<BK.pdf.numPages){BK.page++;bkDraw()}};
+$("bkPage").onchange=e=>{const n=+e.target.value;if(BK.pdf&&n>=1&&n<=BK.pdf.numPages){BK.page=n;bkDraw()}};
+$("bkZoomIn").onclick=()=>{BK.zoom=Math.min(3,BK.zoom+.25);bkDraw()};
+$("bkZoomOut").onclick=()=>{BK.zoom=Math.max(.5,BK.zoom-.25);bkDraw()};
+$("bkDel").onclick=async()=>{if(!BK.name)return;await bkDelete(BK.name);delete S.books[BK.name];save();BK.pdf=null;BK.name="";$("bkView").hidden=true;renderBooks()};
+document.addEventListener("keydown",e=>{if($("vBooks").hidden||!BK.pdf||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")$("bkNext").click();if(e.key==="ArrowLeft")$("bkPrev").click()});
 
 /* ===================== vocabulary: everyday activities ===================== */
 const ESEC=[...new Set(EVR.map(u=>u.s))];let eSec=0,eu=-1;
@@ -713,17 +741,10 @@ $("wStart").onclick=()=>{if(wT){clearInterval(wT);wT=null;$("wStart").textConten
 $("wSend").onclick=async()=>{
  const text=$("wIn").value.trim();if(!text)return;
  if(!sample){$("aiNote").innerHTML=aiMissing();return}
- const w=WRI[wi];const ielts=/IELTS/.test(w.x||""),toeic=/TOEIC/.test(w.x||"");
+ const w=WRI[wi];const toeic=/TOEIC/.test(w.x||"");
  $("wSend").disabled=true;$("wResult").innerHTML=`<p class="muted">Scoring your writing...</p>`;
  const task=`Task: ${w.p}${w.chart?"\nChart data (%): "+w.chart.map(r=>r[0]+": "+w.cl.map((c,i)=>c+" "+r[1][i]).join(", ")).join("; "):""}`;
- const prompt=ielts?`You are an experienced IELTS examiner and a kind teacher. The candidate is a Vietnamese learner (currently around A2-B1).
-${task}
-Candidate's answer (${words(text).length} words):
-"""${text}"""
-Score it with the official IELTS Writing band descriptors (${w.x}). Return ONLY JSON:
-{"band":number (0-9, halves allowed),"criteria":[{"name":"${/Task 1/.test(w.x)?"Task Achievement":"Task Response"}","band":n,"comment":"..."},{"name":"Coherence and Cohesion","band":n,"comment":"..."},{"name":"Lexical Resource","band":n,"comment":"..."},{"name":"Grammatical Range and Accuracy","band":n,"comment":"..."}],"errors":[{"wrong":"...","right":"...","why":"..."}],"better":"an improved model answer at about band 6.5, keeping the candidate's ideas","next":"one key thing to practise next"${S.vi?',"vi":"a short Vietnamese summary of the feedback"':""}}
-Use simple English in comments. Give up to 8 of the most important errors.`
- :`You are a kind English teacher for a Vietnamese office worker (beginner to intermediate).${toeic?` This is ${w.x} practice: judge it like the TOEIC Writing test (grammar, relevance to the task${/Q1/.test(w.x)?", using both given words":""}, quality and variety of sentences, organisation).`:""}
+ const prompt=`You are a kind English teacher for a Vietnamese office worker (beginner to intermediate).${toeic?` This is ${w.x} practice: judge it like the TOEIC Writing test (grammar, relevance to the task${/Q1/.test(w.x)?", using both given words":""}, quality and variety of sentences, organisation).`:""}
 ${task}
 Learner's text:
 """${text}"""
@@ -733,8 +754,8 @@ Score fairly for task completion, grammar, vocabulary and a polite work tone. Gi
   const r=await askJSON(prompt,{cache:false,modelTier:"default"});
   const el=$("wResult");el.innerHTML="";
   const sc=document.createElement("div");sc.className="score";
-  const val=ielts?Number(r.band)||0:Math.max(0,Math.min(10,Math.round(Number(r.score)||0)));
-  sc.innerHTML=`<span>${ielts?"Estimated band":"Score"}</span><b></b>`;sc.querySelector("b").textContent=ielts?val:val+"/10";el.appendChild(sc);
+  const val=Math.max(0,Math.min(10,Math.round(Number(r.score)||0)));
+  sc.innerHTML=`<span>Score</span><b></b>`;sc.querySelector("b").textContent=val+"/10";el.appendChild(sc);
   const P=(t,cls)=>{const p=document.createElement("p");if(cls)p.className=cls;p.textContent=t;el.appendChild(p);return p};
   const H=t=>{const h=document.createElement("h3");h.style.marginTop="14px";h.textContent=t;el.appendChild(h)};
   if(r.comment)P(r.comment).style.marginTop="10px";
@@ -743,7 +764,7 @@ Score fairly for task completion, grammar, vocabulary and a polite work tone. Gi
   if(r.better){H("Improved version");const p=P(r.better);p.style.whiteSpace="pre-wrap";const row=document.createElement("div");row.className="row";row.innerHTML=spBtn(String(r.better).slice(0,1500),0.9);el.appendChild(row)}
   if(r.next)P("Next step: "+r.next,"muted");
   if(S.vi&&r.vi)P(r.vi,"vi");
-  const ten=ielts?val/9*10:val;const old=S.scores.write;const n=(old?old.n||1:0)+1;const sum=(old?old.sum||old.got:0)+ten;S.scores.write={got:Math.round(sum/n*10)/10,tot:10,pct:Math.round(sum/n*10),n,sum,at:today()};S.chats++;log("wp");learn("writing",`Writing: ${w.t} (${ielts?"band "+val:val+"/10"})`);award("write",ten*10,"write");react(ten>=6);
+  const ten=val;const old=S.scores.write;const n=(old?old.n||1:0)+1;const sum=(old?old.sum||old.got:0)+ten;S.scores.write={got:Math.round(sum/n*10)/10,tot:10,pct:Math.round(sum/n*10),n,sum,at:today()};S.chats++;log("wp");learn("writing",`Writing: ${w.t} (${val}/10)`);award("write",ten*10,"write");react(ten>=6);
  }catch(err){$("wResult").textContent=aiErr(err)}
  $("wSend").disabled=false;
 };
@@ -803,9 +824,241 @@ $("tSkill").onclick=e=>{const b=e.target.closest("[data-tk]");if(b){tk=b.dataset
 $("tLv").onclick=e=>{const b=e.target.closest("[data-tl]");if(b){tLv=b.dataset.tl;renderTestChips();startTest()}};
 $("tNew").onclick=startTest;
 
+/* ===================== TOEIC practice ===================== */
+const TOE=W.TOEIC||[];
+let tsI=0,tsM="L",tsP=1,tsTimer=null;
+const LTR="ABCD";
+const PARTS={1:"Part 1 · Photographs",2:"Part 2 · Question–response",3:"Part 3 · Conversations",4:"Part 4 · Talks",5:"Part 5 · Incomplete sentences",6:"Part 6 · Text completion",7:"Part 7 · Reading passages"};
+const PHELP={1:"Look at the picture. Tap Play and listen to four sentences. Choose the one that best describes the picture.",2:"Tap Play. You hear a question and three answers. Choose the best answer.",3:"Read the questions first. Then tap Play and listen to the conversation.",4:"Read the questions first. Then tap Play and listen to the talk.",5:"Choose the word that best completes the sentence.",6:"Read the text. Choose the best answer for each blank. One blank needs a whole sentence.",7:"Read the text and answer the questions."};
+TOE.forEach((t,i)=>{for(let q=0;q<2;q++)NAMES["tsS"+i+"_"+q]="TOEIC "+t.t+": read aloud "+(q+1);for(let p=1;p<=7;p++)NAMES["ts"+i+"p"+p]="TOEIC "+t.t+": "+PARTS[p];NAMES["ts"+i+"full"]="TOEIC "+t.t+": full L&R test"});
+const picBig=a=>`<div class="tpic">${a.map(e=>pic(e,74)).join("")}</div>`;
+async function playLines(lines){for(const l of lines){if(!$("v-toeic").classList.contains("on"))return;await say(l,0.9)}}
+function tItems(set,p){
+ const T=TOE[set];const out=[];
+ const lb=o=>o.map((x,j)=>"("+LTR[j]+") "+x);
+ if(p===1)T.p1.forEach(q=>{const it=["",lb(q.o),q.a];it.html=`${picBig(q.pic)}<button class="ghost tplay" data-tsay="${esc(JSON.stringify(q.o.map((x,j)=>LTR[j]+". "+x)))}">Play</button>`;it.ls=1;out.push(it)});
+ if(p===2)T.p2.forEach(q=>{const it=["",lb(q.o),q.a];it.html=`<button class="ghost tplay" data-tsay="${esc(JSON.stringify([q.q,...q.o.map((x,j)=>LTR[j]+". "+x)]))}">Play</button> <span class="ttx">${esc(q.q)}</span>`;it.ls=1;out.push(it)});
+ if(p===3||p===4)(p===3?T.p3:T.p4).forEach((c,ci_)=>{const lines=p===3?c.l.map(x=>x[1]):[c.x];const tr=p===3?c.l.map(x=>`<b>${esc(x[0]==="W"?"Woman":"Man")}:</b> ${esc(x[1])}`).join("<br>"):esc(c.x);
+  c.q.forEach((q,j)=>{const it=[q.q,lb(q.o),q.a];it.html=(j===0?`<div class="card" style="margin-bottom:8px"><div class="row"><b>${p===3?"Conversation":esc(c.k)} ${ci_+1}</b><button class="ghost tplay" data-tsay="${esc(JSON.stringify(lines))}">Play</button></div><details><summary class="muted">Show the script</summary><p>${tr}</p></details></div>`:"")+esc(q.q);out.push(it)})});
+ if(p===5)T.p5.forEach(q=>out.push([q.q,lb(q.o),q.a]));
+ if(p===6){const x=T.p6;x.q.forEach((q,j)=>{const it=["",lb(q.o),q.a];it.html=(j===0?`<div class="card tpass"><b>${esc(x.k)}</b><p>${esc(x.x)}</p></div>`:"")+`Blank (${j+1})`;out.push(it)})}
+ if(p===7)T.p7.forEach(r=>r.q.forEach((q,j)=>{const it=[q.q,lb(q.o),q.a];it.html=(j===0?`<div class="card tpass"><b>${esc(r.k)}</b><p>${esc(r.x)}</p>${r.x2?`<hr><p>${esc(r.x2)}</p>`:""}</div>`:"")+esc(q.q);out.push(it)}));
+ return out;
+}
+function renderToeic(){
+ $("tsSets").innerHTML=TOE.map((t,i)=>`<button class="chip ${i===tsI?"on":""}" data-tsi="${i}">${esc(t.t)}</button>`).join("");
+ [...$("tsModes").children].forEach(b=>b.classList.toggle("on",b.dataset.tsm===tsM));
+ clearInterval(tsTimer);tsTimer=null;hush();
+ const box=$("tsBody");
+ if(tsM==="L"||tsM==="R"){
+  const ps=tsM==="L"?[1,2,3,4]:[5,6,7];if(!ps.includes(tsP))tsP=ps[0];
+  box.innerHTML=`<div class="chips">${ps.map(p=>{const s=S.scores["ts"+tsI+"p"+p];return `<button class="chip ${p===tsP?"on":""}" data-tsp="${p}">${PARTS[p]}${s?" ✓ "+s.got+"/"+s.tot:""}</button>`}).join("")}</div>
+  <div class="card"><h3>${PARTS[tsP]}</h3><p class="muted">${PHELP[tsP]}</p>${tsP<=2?`<label class="vt" style="margin-bottom:8px"><input type="checkbox" id="tsShow"> Show answer text (real test: no text)</label>`:""}<div id="tsQuiz" class="${tsP<=2?"hidetx":""}"></div></div>`;
+  quiz($("tsQuiz"),"ts"+tsI+"p"+tsP,()=>tItems(tsI,tsP),{m:tsM==="L"?"lc":"rq",nosay:true});
+  const sh=$("tsShow");if(sh)sh.onchange=()=>$("tsQuiz").classList.toggle("hidetx",!sh.checked);
+ }else if(tsM==="F"){
+  box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Full mini test · ${esc(TOE[tsI].t)}</h3><b class="ttime" id="tsClock">40:00</b></div><p class="muted">All 7 parts, like the real test but shorter (about 45 questions, 40 minutes). Listening first, then Reading. Do not look at the scripts. Your result is a practice percent, not an official TOEIC score.</p><button id="tsGo">Start the test</button><div id="tsQuiz" class="hidetx" style="margin-top:12px"></div></div>`;
+  $("tsGo").onclick=()=>{$("tsGo").hidden=true;let left=40*60;const ck=$("tsClock");tsTimer=setInterval(()=>{left--;ck.textContent=Math.floor(Math.max(0,left)/60)+":"+pad(Math.max(0,left)%60);if(left<=0){clearInterval(tsTimer);ck.textContent="Time's up!"}},1000);
+   const items=[];for(let p=1;p<=7;p++){const it=tItems(tsI,p);if(it[0])it[0].html=`<h3 class="tph">${PARTS[p]}</h3><p class="muted">${PHELP[p]}</p>`+(it[0].html||esc(it[0][0]));items.push(...it)}
+   quiz($("tsQuiz"),"ts"+tsI+"full",()=>items,{m:"tq",nosay:true,done:(g,t)=>{clearInterval(tsTimer);const lis=items.filter(x=>x.ls).length;S.toeic["f"+tsI+"_"+Date.now()]={d:today(),got:g,tot:t};learn("test",`TOEIC ${TOE[tsI].t}: ${g}/${t}`);save()}});
+  };
+ }else if(tsM==="S")renderTS();else if(tsM==="W")renderTW();else renderTInfo();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tsay]");if(b){e.stopPropagation();playLines(JSON.parse(b.dataset.tsay))}});
+$("tsSets").onclick=e=>{const b=e.target.closest("[data-tsi]");if(b){tsI=+b.dataset.tsi;renderToeic()}};
+$("tsModes").onclick=e=>{const b=e.target.closest("[data-tsm]");if(b){tsM=b.dataset.tsm;tsP=tsM==="R"?5:1;renderToeic()}};
+$("tsBody").addEventListener("click",e=>{const b=e.target.closest("[data-tsp]");if(b){tsP=+b.dataset.tsp;renderToeic()}});
+
+function renderTInfo(){
+ $("tsBody").innerHTML=`<div class="g2" style="align-items:start"><div class="card"><h3>TOEIC Listening & Reading</h3><p class="muted">About 2 hours · 200 questions · score 10–990</p>
+ <table class="tt"><tbody>${[["Part 1","Photographs","6"],["Part 2","Question–response","25"],["Part 3","Conversations","39"],["Part 4","Talks","30"],["Part 5","Incomplete sentences","30"],["Part 6","Text completion","16"],["Part 7","Single and multiple passages","54"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]} questions</td></tr>`).join("")}</tbody></table></div>
+ <div class="card"><h3>TOEIC Speaking & Writing</h3><p class="muted">Speaking about 20 minutes (11 tasks) · Writing about 60 minutes (8 tasks)</p>
+ <table class="tt"><tbody>${[["S 1–2","Read a text aloud","45s prep · 45s"],["S 3–4","Describe a picture","45s prep · 30s"],["S 5–7","Respond to questions","15–30s"],["S 8–10","Respond using information","15–30s"],["S 11","Express an opinion","45s prep · 60s"],["W 1–5","Write a sentence about a picture","8 min"],["W 6–7","Respond to an email","10 min each"],["W 8","Opinion essay","30 min"]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="card" style="margin-top:14px"><h3>Free official materials</h3><p class="muted">From ETS, the company that makes the TOEIC test. Open them for more real practice after you finish our 3 sets.</p>
+ <ul class="links"><li><a href="https://www.ets.org/toeic/test-takers/practice/" target="_blank" rel="noopener">ETS: TOEIC practice page</a></li><li><a href="https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-sample-test.pdf" target="_blank" rel="noopener">Listening & Reading sample test (PDF)</a></li><li><a href="https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-speaking-writing-sample-tests.pdf" target="_blank" rel="noopener">Speaking & Writing sample tests (PDF)</a></li><li><a href="https://iigvietnam.com/toeic-test/" target="_blank" rel="noopener">IIG Vietnam: register for the test in Vietnam</a></li><li><a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener">British Council LearnEnglish (free lessons)</a></li><li><a href="https://www.bbc.co.uk/learningenglish/" target="_blank" rel="noopener">BBC Learning English</a></li></ul>
+ <p class="muted">All practice questions on this site were written by Twinkle Study for practice. They follow the public test format but are not real ETS questions.</p></div>`;
+}
+
+/* --- speaking & writing helpers --- */
+function cdown(el,sec,label,end){let left=sec;el.textContent=label+" "+left+"s";const t=setInterval(()=>{left--;el.textContent=label+" "+Math.max(0,left)+"s";if(left<=0){clearInterval(t);end&&end()}},1000);return t}
+function selfCheck(list){return `<div class="form" style="font-weight:400"><b>Check yourself:</b><ul style="margin:4px 0 0 18px;padding:0">${list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`}
+async function aiCheck(el,kind,task,ans){
+ if(!sample){el.insertAdjacentHTML("beforeend",`<p class="muted">${aiMissing()} Compare with the model answer below.</p>`);return null}
+ el.insertAdjacentHTML("beforeend",`<p class="muted" data-wait>Checking with AI...</p>`);
+ try{const r=await askJSON(`You are a kind TOEIC ${kind} teacher for a Vietnamese beginner (A1–A2).
+Task: ${task}
+Learner's answer${kind==="Speaking"?" (speech-to-text transcript, ignore punctuation)":""}:
+"""${ans}"""
+Return ONLY JSON: {"score":0-10,"comment":"1-2 short kind sentences in simple English","errors":[{"wrong":"...","right":"...","why":"short"}],"better":"an improved answer, simple words, same ideas"${S.vi?',"vi":"short Vietnamese summary"':""}}. Up to 5 errors.`,{cache:false,modelTier:"default"});
+  el.querySelector("[data-wait]")?.remove();
+  const v=Math.max(0,Math.min(10,Math.round(Number(r.score)||0)));
+  const d=document.createElement("div");d.innerHTML=`<div class="score"><span>AI score</span><b>${v}/10</b></div>`;
+  const P=t=>{const p=document.createElement("p");p.textContent=t;p.style.whiteSpace="pre-wrap";d.appendChild(p)};
+  if(r.comment)P(r.comment);(r.errors||[]).forEach(x=>{const f=document.createElement("div");f.className="form";f.textContent=`${x.wrong} → ${x.right}${x.why?" · "+x.why:""}`;d.appendChild(f)});
+  if(r.better){P("Better: "+r.better)}if(S.vi&&r.vi){const p=document.createElement("p");p.className="vi";p.textContent=r.vi;d.appendChild(p)}
+  el.appendChild(d);react(v>=6);return v;
+ }catch(err){el.querySelector("[data-wait]")?.remove();el.insertAdjacentHTML("beforeend",`<p class="muted">${esc(aiErr(err))}</p>`);return null}
+}
+const modelBox=(m)=>`<details class="model"><summary>Model answer</summary><p style="white-space:pre-wrap">${esc(m)}</p>${spBtn(m.slice(0,1500),0.9)}</details>`;
+function infoBox(t){return `<pre class="tinfo">${esc(t)}</pre>`}
+
+function tsTasks(){
+ const s=TOE[tsI].sp;const L=[];
+ s.ra.forEach((x,i)=>L.push({n:"Q"+(i+1),k:"Read a text aloud",prep:45,time:45,html:`<p class="tread">${esc(x)}</p>`,task:"Read this text aloud: "+x,read:x,model:x,chk:["I read every word clearly.","I paused at commas and full stops.","My voice went up and down naturally."]}));
+ s.pics.forEach((p,i)=>L.push({n:"Q"+(i+3),k:"Describe a picture",prep:45,time:30,html:picBig(p.pic)+`<p class="muted">${esc(p.hint)}</p>`,task:"Describe the picture (it shows: "+p.pic.join(" ")+"). Hint: "+p.hint,model:p.m,chk:["I said where the place is.","I described people and what they are doing.","I used 'There is / There are' and the present continuous (is doing)."]}));
+ s.rq.q.forEach((q,i)=>L.push({n:"Q"+(i+5),k:"Respond to questions",prep:3,time:q.t,html:`<p class="muted">${esc(s.rq.ctx)}</p><p><b>${esc(q.q)}</b> ${spBtn(q.q)}</p>`,task:s.rq.ctx+" Question: "+q.q,model:q.m,chk:["I answered the question directly.","I gave one reason or example.","I spoke in full sentences."]}));
+ s.ri.q.forEach((q,i)=>L.push({n:"Q"+(i+8),k:"Respond using information",prep:i===0?45:3,time:q.t,html:infoBox(s.ri.info)+`<p class="muted">${esc(s.ri.ctx)}</p><p><b>${esc(q.q)}</b> ${spBtn(q.q)}</p>`,task:"Information: "+s.ri.info+"\nCaller: "+s.ri.ctx+"\nQuestion: "+q.q,model:q.m,chk:["My facts match the schedule.","If the caller was wrong, I corrected him politely.","I gave times and places clearly."]}));
+ L.push({n:"Q11",k:"Express an opinion",prep:45,time:60,html:`<p><b>${esc(s.op.q)}</b> ${spBtn(s.op.q)}</p><p class="muted">Use: In my opinion... First,... For example,... Second,... For these reasons,...</p>`,task:s.op.q,model:s.op.m,chk:["I said my opinion in the first sentence.","I gave two reasons.","I gave an example from my life.","I finished with a short conclusion."]});
+ return L;
+}
+let tsq=0;
+function renderTS(){
+ const L=tsTasks();const t=L[tsq]||L[0];
+ $("tsBody").innerHTML=`<div class="chips">${L.map((x,i)=>`<button class="chip ${i===tsq?"on":""}" data-tsq="${i}">${x.n}${S.toeic["s"+tsI+"_"+i]?" ✓":""}</button>`).join("")}</div>
+ <div class="card"><span class="lvl">${esc(t.n)} · ${esc(t.k)}</span><p class="muted" style="margin:6px 0">Preparation: ${t.prep>3?t.prep+" seconds":"none"} · Response: ${t.time} seconds</p>${t.html}
+ <div class="row" style="margin-top:10px"><button id="tsStart">Start</button><button class="ghost" id="tsMic" hidden>Tap and speak</button><b class="ttime" id="tsCd"></b></div>
+ <textarea id="tsAns" placeholder="Your words appear here when you speak. You can also type." style="margin-top:10px;min-height:90px"></textarea>
+ <div class="row"><button class="soft" id="tsCheck">Check my answer</button></div><div id="tsRes"></div>${modelBox(t.model)}</div>`;
+ let tm=null;
+ const speak=()=>{$("tsMic").hidden=false;clearInterval(tm);tm=cdown($("tsCd"),t.time,"Speak:",()=>{$("tsCd").textContent="Time's up!";try{dict&&dict.stop()}catch(e){}})};
+ $("tsStart").onclick=()=>{$("tsStart").hidden=true;if(t.prep>3)tm=cdown($("tsCd"),t.prep,"Prepare:",speak);else speak()};
+ $("tsMic").onclick=()=>{if(!dict){$("tsRes").innerHTML=`<p class="muted">The microphone is not available here. Speak out loud, then type what you said.</p>`;return}aiConsent();
+  if($("tsMic").classList.contains("live")){dict.stop();return}$("tsMic").classList.add("live");$("tsMic").textContent="Listening... tap to stop";
+  listen(x=>{$("tsAns").value=x}).catch(()=>{}).finally(()=>{$("tsMic").classList.remove("live");$("tsMic").textContent="Tap and speak"})};
+ $("tsCheck").onclick=async()=>{const a=$("tsAns").value.trim();const el=$("tsRes");el.innerHTML="";if(!a){el.innerHTML=`<p class="muted">Speak or type your answer first.</p>`;return}
+  if(t.read){const R=norm(t.read).split(" "),A=new Set(norm(a).split(" "));const hit=R.filter(w=>A.has(w)).length;const pc=Math.round(hit/R.length*100);el.innerHTML=`<div class="score"><span>Words read clearly</span><b>${pc}%</b></div>`;setScore("tsS"+tsI+"_"+tsq,hit,R.length)}
+  el.insertAdjacentHTML("beforeend",selfCheck(t.chk));log("st");S.toeic["s"+tsI+"_"+tsq]=today();save();
+  if(!t.read)await aiCheck(el,"Speaking",t.task,a);
+ };
+}
+$("tsBody").addEventListener("click",e=>{const b=e.target.closest("[data-tsq]");if(b){tsq=+b.dataset.tsq;renderTS()}const c=e.target.closest("[data-twq]");if(c){twq=+c.dataset.twq;renderTW()}});
+
+function twTasks(){
+ const w=TOE[tsI].wr;const L=[];
+ w.pics.forEach((p,i)=>L.push({n:"Q"+(i+1),k:"Write a sentence based on a picture",min:8,html:picBig(p.pic)+`<p>Use these two words: <b>${esc(p.w[0])}</b>, <b>${esc(p.w[1])}</b></p><p class="muted">Write ONE sentence. You can change the word form (wait → waiting).</p>`,task:`Write one sentence about a picture (${p.pic.join(" ")}) using the words "${p.w[0]}" and "${p.w[1]}".`,words:p.w,model:p.m,chk:["I used both words.","My sentence describes the picture.","My grammar is correct (capital letter, full stop)."]}));
+ w.em.forEach((m,i)=>L.push({n:"Q"+(i+6),k:"Respond to a written request",min:10,html:`<pre class="tinfo">${esc(m.x)}</pre><p><b>${esc(m.task)}</b></p>`,task:"Email: "+m.x+"\nDirections: "+m.task,model:m.m,chk:["I started with a greeting (Dear... / Hi...).","I did every part of the directions.","I ended politely with my name.","My tone is polite."]}));
+ L.push({n:"Q8",k:"Write an opinion essay",min:30,html:`<p><b>${esc(w.op.q)}</b></p><p class="muted">Write at least 300 words. Plan: opinion → reason 1 + example → reason 2 + example → conclusion.</p>`,task:w.op.q,model:w.op.m,chk:["My opinion is clear in the first paragraph.","I have two reasons with examples.","I used linking words: First, Second, For example, However, In conclusion.","I wrote about 300 words."]});
+ return L;
+}
+let twq=0;
+function renderTW(){
+ const L=twTasks();const t=L[twq]||L[0];
+ $("tsBody").innerHTML=`<div class="chips">${L.map((x,i)=>`<button class="chip ${i===twq?"on":""}" data-twq="${i}">${x.n}${S.toeic["w"+tsI+"_"+i]?" ✓":""}</button>`).join("")}</div>
+ <div class="card"><span class="lvl">${esc(t.n)} · ${esc(t.k)}</span><p class="muted" style="margin:6px 0">Time: ${t.min===8?"8 minutes for all 5 sentences":t.min+" minutes"}</p>${t.html}
+ <div class="row"><button class="ghost" id="twStart">Start timer</button><b class="ttime" id="twCd"></b><span class="muted" id="twCount"></span></div>
+ <textarea id="twAns" placeholder="Write your answer here." style="margin-top:10px;min-height:${t.words?70:200}px"></textarea>
+ <div class="row"><button class="soft" id="twCheck">Check my answer</button></div><div id="twRes"></div>${modelBox(t.model)}</div>`;
+ let tm=null;
+ $("twStart").onclick=()=>{clearInterval(tm);let left=t.min*60;tm=setInterval(()=>{left--;$("twCd").textContent=Math.floor(Math.max(0,left)/60)+":"+pad(Math.max(0,left)%60);if(left<=0){clearInterval(tm);$("twCd").textContent="Time's up!"}},1000)};
+ $("twAns").oninput=()=>{$("twCount").textContent=words($("twAns").value).length+" words"};
+ $("twCheck").onclick=async()=>{const a=$("twAns").value.trim();const el=$("twRes");el.innerHTML="";if(!a){el.innerHTML=`<p class="muted">Write your answer first.</p>`;return}
+  if(t.words){const n=norm(a);const ok=t.words.map(w=>n.split(" ").some(x=>x.startsWith(norm(w).slice(0,Math.max(3,norm(w).length-1)))));el.innerHTML=`<div class="form">${t.words.map((w,i)=>`${ok[i]?"✓":"✗"} ${esc(w)}`).join(" · ")}</div>`;react(ok.every(Boolean))}
+  el.insertAdjacentHTML("beforeend",selfCheck(t.chk));log("wp");S.toeic["w"+tsI+"_"+twq]=today();save();
+  await aiCheck(el,"Writing",t.task,a);
+ };
+}
+
+/* ===================== my path ===================== */
+const STAGES=[
+ {n:"Stage 1 · Foundation",lv:["A1"],weeks:4,can:"Say hello, introduce yourself, numbers, time, simple daily routines.",vi:"Chào hỏi, giới thiệu bản thân, số, giờ, kể việc hằng ngày đơn giản.",r:["pron","every","pron","speak"]},
+ {n:"Stage 2 · Everyday and work talk",lv:["A1","A2"],weeks:6,can:"Talk about your work, ask for help, make plans, short emails.",vi:"Nói về công việc, nhờ giúp đỡ, hẹn lịch, viết email ngắn.",r:["every","read","speak","write"]},
+ {n:"Stage 3 · Ready for TOEIC",lv:["A2","B1"],weeks:8,can:"Understand office talks and notices, talk to clients, learn every TOEIC part.",vi:"Nghe hiểu hội thoại, thông báo công sở, nói chuyện với khách, làm quen từng Part TOEIC.",r:["toeic","read","speak","write"]},
+ {n:"Stage 4 · TOEIC practice",lv:["B1","B2"],weeks:4,can:"Do full practice tests with a timer, improve weak parts.",vi:"Làm đề thử có hẹn giờ, luyện lại phần còn yếu.",r:["toeic","toeic","speak","read"]}
+];
+const TOEICDIC=/TOEIC/;
+function buildPath(){
+ const lvOf=ws=>{const c={};ws.forEach(w=>c[w[4]]=(c[w[4]]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]||"A1"};
+ const LVN={A1:1,A2:2,B1:3,B2:4};
+ const bylv=(arr,f)=>arr.map((x,i)=>i).sort((a,b)=>(LVN[f(arr[a])]||1)-(LVN[f(arr[b])]||1)||a-b);
+ const Q={vocab:bylv(TOP,t=>lvOf(t.w)).map(i=>[i,lvOf(TOP[i].w)]),
+  grammar:(()=>{const ord=GORDER.flatMap(g=>g[1]);return ord.map(i=>[i,ALLG[i].ov?"B1":ALLG[i].lv]).sort((a,b)=>LVN[a[1]]-LVN[b[1]])})(),
+  listen:DIC.map((d,i)=>[i,TOEICDIC.test(d.c)?"B1":/Daily|Office|Numbers|Short/.test(d.c)?"A1":"A2"]).sort((a,b)=>LVN[a[1]]-LVN[b[1]]||a[0]-b[0]),
+  read:bylv(ALLR,r=>r.l).map(i=>[i,ALLR[i].l]),every:EVR.map((u,i)=>[i]),speak:bylv(SCN,s=>s.l||"A2").map(i=>[i,SCN[i].l||"A2"]),
+  write:WRI.map((w,i)=>[i,/TOEIC/.test(w.k+w.x)?"B1":"A2"]).sort((a,b)=>LVN[a[1]]-LVN[b[1]]||a[0]-b[0]),
+  pron:IPA.flatMap((g,gi_)=>g.s.map((s,i)=>[gi_+"."+i,s[0]])),
+  toeic:[]};
+ TOE.forEach((t,s)=>{[1,2,3,4,5,6,7].forEach(p=>Q.toeic.push({s,m:p<=4?"L":"R",p}));Q.toeic.push({s,m:"S"},{s,m:"W"})});
+ const take=(k,lvs)=>{const q=Q[k];if(!q.length)return null;if(!lvs||k==="every"||k==="pron"||k==="toeic")return q.shift();const j=q.findIndex(x=>lvs.includes(x[1]));return j<0?null:q.splice(j,1)[0]};
+ const days=[];let tset=0;
+ STAGES.forEach((st,si_)=>{for(let w=0;w<st.weeks;w++){for(let d=0;d<6;d++){
+  const day={st:si_,w,t:[]};
+  if(d===5){day.test=1;if(si_===3&&tset<TOE.length){day.t.push({k:"full",s:tset++})}else day.t.push({k:"weekly"})}
+  else{["vocab","grammar","listen"].forEach(k=>{const x=take(k,st.lv);if(x)day.t.push({k,i:x[0]})});
+   const rk=st.r[(w*5+d)%4];const x=take(rk,st.lv)||take("every");if(x)day.t.push(x.s!=null?Object.assign({k:"toeic"},x):{k:x.length===1?"every":rk,i:x[0]});
+   if(!day.t.length)day.t.push({k:"every",i:0})}
+  days.push(day)}}});
+ return days;
+}
+const PATH=buildPath();
+const TKI={vocab:"vocab",grammar:"grammar",listen:"listening",every:"vocab",pron:"pron",read:"reading",speak:"speaking",write:"writing",toeic:"toeic",weekly:"test",full:"toeic"};
+function tTitle(t){
+ switch(t.k){case "vocab":return ["Words: "+TOP[t.i].t,"Learn the words, listen, then do the quiz."];
+ case "grammar":return ["Grammar: "+ALLG[t.i].t,"Read the 4 steps, then do the practice."];
+ case "listen":return ["Listening: "+DIC[t.i].t,"Dictation: listen and type each sentence."];
+ case "every":return ["Everyday: "+EVR[t.i].t,"Read the steps aloud, then put them in order."];
+ case "pron":{const [g,i]=String(t.i).split(".").map(Number);const s=IPA[g]&&IPA[g].s[i]||["",""];return ["Sound /"+s[0]+"/ as in "+s[1],"Watch the mouth, say the words 3 times."]}
+ case "read":return ["Reading: "+ALLR[t.i].t,"Read, tap new words, answer the questions."];
+ case "speak":return ["Speaking: "+SCN[t.i].t,"Talk with Emma for 5 turns, then get feedback."];
+ case "write":return ["Writing: "+WRI[t.i].t,"Write, then send for a score."];
+ case "toeic":{const T=TOE[t.s].t;return [`TOEIC ${T}: `+(t.m==="S"?"Speaking":t.m==="W"?"Writing":PARTS[t.p]),"Practice this part of the test."]}
+ case "full":return ["TOEIC "+TOE[t.s].t+": full mini test","40 minutes, all 7 parts. Do it in one go."];
+ default:return ["Weekly review test","Mixed test of this week's skills."]}
+}
+const tid=(d,j)=>d+":"+j;
+function tDone(t,d,j){
+ if(S.pdone[tid(d,j)])return true;
+ const sc=k=>!!S.scores[k];
+ switch(t.k){case "vocab":return sc("vl"+t.i);case "grammar":return sc("gr"+t.i)||sc("gx"+t.i);case "listen":return sc("di"+t.i)||sc("lg"+t.i)||sc("lc"+t.i);
+ case "every":return sc("ev"+t.i)||sc("eq"+t.i);case "read":return sc("re"+t.i);case "toeic":return t.m==="L"||t.m==="R"?sc("ts"+t.s+"p"+t.p):false;case "full":return sc("ts"+t.s+"full")}
+ return false;
+}
+const dayDone=d=>PATH[d].t.every((t,j)=>tDone(t,d,j));
+function curDay(){for(let d=0;d<PATH.length;d++)if(!dayDone(d))return d;return PATH.length-1}
+let pView=-1,curTask=null;
+function openTask(d,j){
+ const t=PATH[d].t[j];curTask={d,j,k:t.k};
+ const vtab=n=>{const b=$("vTabs").querySelector(`[data-vtab="${n}"]`);b&&b.click()};
+ switch(t.k){
+ case "vocab":location.hash="#vocab";vtab("list");vTop=t.i;vLv="";$("vTopic").value=t.i;$("vSearch").value="";renderWords();break;
+ case "grammar":gi=t.i;renderGrammar();location.hash="#grammar";break;
+ case "listen":location.hash="#listening";{const b=$("lTabs").querySelector('[data-lm="dict"]');b&&b.click()}di=t.i;renderListen();break;
+ case "every":location.hash="#vocab";vtab("every");eSec=ESEC.indexOf(EVR[t.i].s);eu=t.i;renderEvery();break;
+ case "pron":location.hash="#pron";{const b=$("prTabs").querySelector('[data-pt="ipa"]');b&&b.click();const c=$("ipaBox").querySelector(`[data-ipa="${t.i}"]`);c&&c.click()}break;
+ case "read":rLv="";ri=t.i;renderReading();location.hash="#reading";break;
+ case "speak":sLv="";si=t.i;renderScen();location.hash="#speaking";break;
+ case "write":wi=t.i;{const b=$("wTabs").querySelector('[data-wtab="test"]');b&&b.click()}renderW();location.hash="#writing";break;
+ case "toeic":tsI=t.s;tsM=t.m;tsP=t.p||1;tsq=0;twq=0;location.hash="#toeic";renderToeic();break;
+ case "full":tsI=t.s;tsM="F";location.hash="#toeic";renderToeic();break;
+ default:location.hash="#test";tk="weekly";renderTestChips();startTest();
+ }
+ setTimeout(()=>{$("backPath").hidden=false},50);
+}
+function markCur(kinds){if(!curTask||!kinds.includes(curTask.k))return;S.pdone[tid(curTask.d,curTask.j)]=1;save()}
+{const _log=log;log=function(m,n){_log(m,n);if(m==="st"&&curTask){curTask.n=(curTask.n||0)+1;if(curTask.n>=3)markCur(["speak","toeic"])}if(m==="wp")markCur(["write","toeic"]);if(m==="pc"||m==="pt")markCur(["pron"]);if(m==="tq")markCur(["weekly"])}}
+function renderPath(){
+ const cd=curDay();const d=pView<0?cd:pView;const D=PATH[d];const st=STAGES[D.st];
+ const doneDays=PATH.filter((_,i)=>dayDone(i)).length;
+ $("pToday").innerHTML=`<div class="row" style="justify-content:space-between"><div><span class="lvl">${esc(st.n)}</span> <span class="muted">Week ${D.w+1} · Day ${d+1} of ${PATH.length}</span></div>${d!==cd?`<button class="ghost" id="pBack">Back to today</button>`:""}</div>
+ <h2 style="margin:6px 0">${d===cd?"Today's lesson":"Day "+(d+1)}${D.test?" · Test day":""}</h2>
+ <p class="muted">About 30–40 minutes. Do the tasks from top to bottom. A task is ticked when you finish its quiz, or tap the circle when you are done.</p>
+ <div class="ptasks">${D.t.map((t,j)=>{const [a,b]=tTitle(t);const ok=tDone(t,d,j);return `<div class="ptask ${ok?"ok":""}"><button class="pchk" data-pchk="${j}" aria-label="Mark done">${ok?ic("check"):""}</button><span class="pic">${ic(TKI[t.k]||"test")}</span><div><b>${esc(a)}</b><div class="muted">${esc(b)}</div></div><button data-pgo="${j}">${ok?"Again":"Start"}</button></div>`}).join("")}</div>
+ ${dayDone(d)?`<div class="score"><span>Day ${d+1} finished. Great work!</span>${d===cd?"":""}</div>`:""}`;
+ $("pStages").innerHTML=STAGES.map((s,i)=>{const idx=PATH.map((x,k)=>[x,k]).filter(x=>x[0].st===i);const dn=idx.filter(x=>dayDone(x[1])).length;
+  return `<div class="card pst ${D.st===i?"on":""}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s.n)}</h3><span class="muted">${dn}/${idx.length} days</span></div><p style="margin:6px 0 2px">${esc(s.can)}</p><p class="vi">${esc(s.vi)}</p><div class="pbar"><i style="width:${Math.round(dn/idx.length*100)}%"></i></div><div class="pdays">${idx.map(([x,k])=>`<button class="${dayDone(k)?"ok":""} ${k===cd?"cur":""} ${k===d?"sel":""} ${x.test?"tst":""}" data-pday="${k}" title="Day ${k+1}${x.test?" · test":""}">${k+1}</button>`).join("")}</div></div>`}).join("");
+ $("pSum").textContent=`${doneDays} of ${PATH.length} days finished · about ${Math.ceil(PATH.length/6)} weeks if you study 6 days a week.`;
+}
+$("v-path").addEventListener("click",e=>{
+ const g=e.target.closest("[data-pgo]");const d=pView<0?curDay():pView;
+ if(g){openTask(d,+g.dataset.pgo);return}
+ const c=e.target.closest("[data-pchk]");if(c){const k=tid(d,+c.dataset.pchk);if(S.pdone[k])delete S.pdone[k];else{S.pdone[k]=1;react(true)}save();renderPath();return}
+ const y=e.target.closest("[data-pday]");if(y){pView=+y.dataset.pday;if(pView===curDay())pView=-1;renderPath();$("pToday").scrollIntoView({block:"start",behavior:"smooth"});return}
+ if(e.target.closest("#pBack")){pView=-1;renderPath()}
+});
+$("backPath").onclick=()=>{location.hash="#path"};
+
 /* ===================== boot ===================== */
 fillIcons();applyVi();
-renderWords();renderEvery();renderPics();renderGrammar();renderColl();renderReading();renderListen();renderIPA();renderPron();renderScen();renderW();renderChatTopics();resetChat();renderTestChips();startTest();
+renderWords();renderEvery();renderPics();renderGrammar();renderColl();renderReading();renderListen();renderIPA();renderPron();renderScen();renderW();renderChatTopics();resetChat();renderTestChips();startTest();renderToeic();
 route();
 setTimeout(()=>{const h=new Date().getHours(),st=streak();if(h>=22||h<5){showStk("sleepy");buddyFace("sleepy",3000)}else if(st>=2&&S.stkDay!==today()){showStk("streak",st+" "+STKTXT.streak[0]);S.stkDay=today();save()}else{buddyFace("hi",2500)}sunny(curView==="home"?"Hi! I'm Sunny. Tap me any time for a tip.":TIPS[curView],"tip")},1200);
 
@@ -821,7 +1074,7 @@ setTimeout(()=>{const h=new Date().getHours(),st=streak();if(h>=22||h<5){showStk
   docRef=d.doc("data/users/"+id+"/progress");
   const snap=await docRef.get();
   if(snap.exists){const r=snap.data()||{};const m=JSON.parse(JSON.stringify(r));
-   ["tasks","words","days","daily","my"].forEach(k=>{m[k]=Object.assign({},S[k]||{},r[k]||{})});
+   ["tasks","words","days","daily","my","books","pdone","toeic"].forEach(k=>{m[k]=Object.assign({},S[k]||{},r[k]||{})});
    m.scores=Object.assign({},S.scores||{},r.scores||{});for(const k in S.scores){if(r.scores&&r.scores[k]&&S.scores[k].pct>r.scores[k].pct)m.scores[k]=S.scores[k]}
    ["log","mins"].forEach(k=>{const a=S[k]||{},b=r[k]||{};const out={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(d=>{const x=a[d]||{},y=b[d]||{};out[d]={};new Set([...Object.keys(x),...Object.keys(y)]).forEach(q=>out[d][q]=Math.max(x[q]||0,y[q]||0))});m[k]=out});
    const ln={};new Set([...Object.keys(S.learned||{}),...Object.keys(r.learned||{})]).forEach(d=>{const arr=(r.learned&&r.learned[d]||[]).slice();(S.learned[d]||[]).forEach(x=>{if(!arr.some(z=>z[1]===x[1]))arr.push(x)});ln[d]=arr});m.learned=ln;
@@ -829,7 +1082,7 @@ setTimeout(()=>{const h=new Date().getHours(),st=streak();if(h>=22||h<5){showStk
    m.chats=Math.max(S.chats||0,r.chats||0);m.vi=S.vi;m.last=S.last||r.last||"";S=m;
   }
   dbReady=true;$("saveNote").textContent="Your progress is saved to your account.";
-  save();applyVi();homeDirty=true;renderHome();renderWords();renderGrammar();renderColl();renderDList();
+  save();applyVi();homeDirty=true;renderHome();renderWords();renderGrammar();renderColl();renderDList();if(curView==="path")renderPath();
  }catch(e){$("saveNote").textContent="Your progress is saved in this browser."}
 })();
 }

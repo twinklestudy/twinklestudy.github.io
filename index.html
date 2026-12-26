@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twinkle Study</title>
-<meta name="claude:search" content="Twinkle Study: a cheerful self-study English website for office communication, from beginner (A1) to B2, in sunny yellow with soft pink and blue accents, rounded cute fonts and a fluffy yellow cat mascot called Sunny who pops up with stickers that react to your answers and scores. A learning journey page records what you learn in each skill every day, compares today with yesterday and this week with last week, and shows a heatmap and a winding road of milestones. Sections: a 820-word list with word families and levels A1 to B2, everyday activity phrases, a picture dictionary with numbered scene drawings, 74 grammar units with typed exercises and find-the-mistake, collocations with English and Vietnamese meanings, reading with tap-a-word meanings and My words, listening with dictation, gap-fill and choose-the-sentence, pronunciation with an IPA chart and microphone check, voice conversation with an AI colleague, TOEIC and IELTS style writing with AI scoring and a chat bot, and level tests per skill. Similar to a language learning app with flashcards, quizzes and dictation. Grammar units explain each point step by step for beginners: when to use it, how to make it, clue words, common mistakes and a Vietnamese explanation. Pronunciation shows an animated mouth video for each of the 44 sounds.">
+<meta name="claude:search" content="Twinkle Study: a cheerful self-study English website for office communication, from beginner (A1) to B2, in sunny yellow with soft pink and blue accents, rounded cute fonts and a fluffy yellow cat mascot called Sunny who pops up with stickers that react to your answers and scores. A learning journey page records what you learn in each skill every day, compares today with yesterday and this week with last week, and shows a heatmap and a winding road of milestones. Sections: a 820-word list with word families and levels A1 to B2, everyday activity phrases, a picture dictionary with numbered scene drawings, 74 grammar units with typed exercises and find-the-mistake, collocations with English and Vietnamese meanings, reading with tap-a-word meanings and My words, listening with dictation, gap-fill and choose-the-sentence, pronunciation with an IPA chart and microphone check, voice conversation with an AI colleague, TOEIC style writing with AI scoring and a chat bot, and level tests per skill. Similar to a language learning app with flashcards, quizzes and dictation. Grammar units explain each point step by step for beginners: when to use it, how to make it, clue words, common mistakes and a Vietnamese explanation. Pronunciation shows an animated mouth video for each of the 44 sounds.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fffbea;--y:#ffe27a;--y2:#fff3c4;--y3:#ffd23f;--pink:#ffd9e3;--blue:#d8ecff;--ink:#3b2f2a;--soft:#7a6656;--acc:#ffc93c;--accink:#3b2f2a;--pk:#d94f7c;--bacc:#2f6fc4;--card:#fff;--line:#f4e3ad;--ok:#1f8f5f;--bad:#d23a55;--shadow:0 8px 24px #c99a1a22}
@@ -241,11 +241,57 @@ kbd{background:var(--blue);border-radius:6px;padding:0 6px;font:inherit;font-siz
 @media (prefers-reduced-motion:reduce){.stk .stk-svg{animation:none}}
 .reslinks{background:#fff;border:2px solid #ffe08a;border-radius:18px;padding:10px 14px;margin:10px 0}.reslinks summary{cursor:pointer;font-weight:800}.resgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}.resgrid a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:#fff8e1;text-decoration:none;color:inherit}.resgrid a:hover{background:#ffefb0}.resgrid span{font-size:13px;color:#8a7a60}
 #treeSvg{display:block;height:min(40vh,290px);width:auto;max-width:100%;margin:0 auto;border-radius:18px;overflow:hidden}#treeNote{font-size:15px}.herog .road p.muted{font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-weight:700;border-radius:999px;padding:9px 18px;min-height:44px;background:var(--acc);color:var(--accink)}
+.ptasks{display:grid;gap:10px;margin-top:10px}
+.ptask{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:center;background:var(--y2);border-radius:18px;padding:10px 12px}
+.ptask.ok{opacity:.75}.ptask.ok b{text-decoration:line-through}
+.ptask .pic svg{width:30px;height:30px}
+.pchk{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:var(--card);border:2px solid var(--y3);color:var(--ok);display:grid;place-items:center}
+.ptask.ok .pchk{background:var(--ok);border-color:var(--ok);color:#fff}
+.pbar{height:10px;background:var(--y2);border-radius:99px;overflow:hidden;margin:8px 0}.pbar i{display:block;height:100%;background:var(--y3)}
+.pst.on{border-color:var(--y3)}
+.pdays{display:flex;flex-wrap:wrap;gap:4px}
+.pdays button{min-height:28px;width:30px;padding:0;font-size:12px;border-radius:8px;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.pdays button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.pdays button.tst{border-style:dashed;border-color:var(--pk)}
+.pdays button.cur{outline:3px solid var(--y3)}.pdays button.sel{box-shadow:0 0 0 3px var(--pk)}
+.backpath{position:fixed;left:14px;bottom:14px;z-index:30;box-shadow:var(--shadow)}
+.tpic{display:flex;gap:10px;justify-content:center;background:#eaf5ff;border-radius:18px;padding:14px;margin:6px 0;width:max-content;max-width:100%}
+.hidetx .opt{color:transparent;text-shadow:0 0 9px rgba(59,47,42,.55)}.hidetx .opt.right,.hidetx .opt.wrong{color:#fff;text-shadow:none}
+.hidetx .ttx{display:none}
+.tpass p,.tinfo{white-space:pre-wrap}.tinfo{background:var(--y2);border-radius:14px;padding:10px 14px;font-family:inherit;font-size:15px;overflow-x:auto}
+.ttime{font-family:"Baloo 2",sans-serif;font-size:22px;color:var(--pk)}
+.tread{font-size:18px;line-height:1.7;background:var(--y2);border-radius:14px;padding:12px 14px}
+.tph{margin-top:18px;border-top:3px solid var(--y3);padding-top:10px}
+details.model{margin-top:12px}details.model summary{cursor:pointer;font-weight:700}
+#tsMic.live{background:var(--bad);color:#fff}
+ul.links li{margin:4px 0}
+@media(max-width:600px){.ptask{grid-template-columns:auto 1fr auto}.ptask .pic{display:none}}
 </style>
 </head>
 <body>
-<header><div class="top"><a class="logo" href="#home" id="logo">Twinkle Study</a><label class="vt"><input type="checkbox" id="viToggle"> Vietnamese hints</label><nav id="nav"></nav></div></header>
+<header><div class="top"><a class="logo" href="#path" id="logo">Twinkle Study</a><label class="vt"><input type="checkbox" id="viToggle"> Vietnamese hints</label><nav id="nav"></nav></div></header>
 <main>
+
+<section class="view" id="v-path"><div class="band"><div class="wrap">
+ <div class="sechead"><div class="bub" data-ic="path"></div><h2>My path: from zero to TOEIC</h2></div>
+ <p>Not sure where to start? Start here. Each day gives you 3–4 short tasks in the right order: words, grammar, listening and one more skill. Every 6th day is a test day. In about 5 months you go from A1 to TOEIC practice tests.</p>
+ <p class="vi">Không biết bắt đầu từ đâu? Bắt đầu ở đây. Mỗi ngày web giao 3–4 bài ngắn theo đúng thứ tự: từ vựng, ngữ pháp, nghe và 1 kỹ năng khác. Cứ 6 ngày có 1 ngày kiểm tra. Khoảng 5 tháng là đi từ A1 đến luyện đề TOEIC.</p>
+ <p class="muted">Tip: turn on Vietnamese hints (top right) to read this guide in Vietnamese.</p>
+ <div class="card ptoday" id="pToday"></div>
+ <h3 style="margin-top:20px">Your 4 stages</h3><p class="muted" id="pSum"></p>
+ <div class="grid pstages" id="pStages"></div>
+</div></div></section>
+
+<section class="view" id="v-toeic"><div class="band"><div class="wrap">
+ <div class="sechead"><div class="bub" data-ic="toeic"></div><h2>TOEIC practice: 4 skills</h2></div>
+ <p>Three practice sets written for this site, in the same format as the real TOEIC test. Practise one part at a time, then try the full mini test with a timer.</p>
+ <p class="vi">3 bộ đề tự soạn theo đúng dạng đề TOEIC thật. Luyện từng Part trước, sau đó làm bài thi thử có hẹn giờ.</p>
+ <div class="chips" id="tsSets"></div>
+ <div class="tabs" id="tsModes"><button data-tsm="I">About the test</button><button class="on" data-tsm="L">Listening</button><button data-tsm="R">Reading</button><button data-tsm="F">Full L&amp;R test</button><button data-tsm="S">Speaking</button><button data-tsm="W">Writing</button></div>
+ <div id="tsBody"></div>
+</div></div></section>
+
+<button class="backpath" id="backPath" hidden>← Back to my path</button>
 
 <section class="view" id="v-home">
  <div class="band hero"><div class="wrap herog">
@@ -291,7 +337,7 @@ kbd{background:var(--blue);border-radius:6px;padding:0 6px;font:inherit;font-siz
 
 <section class="view" id="v-vocab"><div class="band"><div class="wrap">
  <div class="sechead"><div class="bub" data-ic="vocab"></div><h2>Vocabulary</h2></div>
- <div class="tabs" id="vTabs"><button class="on" data-vtab="list"><span data-ic="list"></span>Word list</button><button data-vtab="every"><span data-ic="sun"></span>Everyday activities</button><button data-vtab="pics"><span data-ic="image"></span>Picture dictionary</button><button data-vtab="my"><span data-ic="heart"></span>My words</button></div>
+ <div class="tabs" id="vTabs"><button class="on" data-vtab="list"><span data-ic="list"></span>Word list</button><button data-vtab="every"><span data-ic="sun"></span>Everyday activities</button><button data-vtab="pics"><span data-ic="image"></span>Picture dictionary</button><button data-vtab="my"><span data-ic="heart"></span>My words</button><button data-vtab="books"><span data-ic="book"></span>My books (PDF)</button></div>
  <div id="vList">
   <p>Each word shows its family: noun (n), verb (v), adjective (adj), adverb (adv). Choose a level and a topic, tap the speaker to listen, and mark the words you know.</p>
   <div class="row" style="margin-bottom:8px"><div class="chips" id="vLv" style="margin:0"></div><select id="vTopic" aria-label="Topic"></select></div>
@@ -312,6 +358,15 @@ kbd{background:var(--blue);border-radius:6px;padding:0 6px;font:inherit;font-siz
   <div class="chips" id="pTopics"></div>
   <div id="pBody"></div>
   <div class="card" style="margin-top:22px"><h3 id="pQTitle">Practice</h3><div id="pQuiz"></div></div>
+ </div>
+ <div id="vBooks" hidden>
+  <p>Read your own PDF books here, for example your picture dictionary. The file stays on this device: it is not uploaded anywhere. Twinkle Study remembers the page you are on.</p>
+  <div class="row"><label class="btn" style="cursor:pointer">📂 Choose a PDF from this device<input type="file" id="bkFile" accept="application/pdf,.pdf" hidden></label><span class="muted" id="bkNote"></span></div>
+  <div class="chips" id="bkList" style="margin-top:10px"></div>
+  <div id="bkView" hidden class="card" style="margin-top:12px">
+   <div class="row" style="justify-content:space-between;flex-wrap:wrap"><b id="bkName"></b><div class="row"><button class="ghost" id="bkPrev">◀ Prev</button><span><input type="number" id="bkPage" min="1" style="width:70px;text-align:center" aria-label="Page"> / <span id="bkTotal"></span></span><button class="ghost" id="bkNext">Next ▶</button><button class="ghost" id="bkZoomOut" aria-label="Zoom out">−</button><button class="ghost" id="bkZoomIn" aria-label="Zoom in">+</button><button class="ghost" id="bkDel">Remove from list</button></div></div>
+   <div id="bkStage" style="overflow:auto;margin-top:10px;text-align:center;background:#f6f1e3;border-radius:14px;padding:8px"><canvas id="bkCanvas" style="max-width:none;box-shadow:0 4px 14px #0002;background:#fff"></canvas></div>
+  </div>
  </div>
  <div id="vMy" hidden>
   <p>Words you saved while reading. Review them here and practise.</p>
@@ -426,6 +481,7 @@ kbd{background:var(--blue);border-radius:6px;padding:0 6px;font:inherit;font-siz
 <script src="data/dict3.js"></script>
 <script src="data/texts.js"></script>
 <script src="data/more.js"></script><script src="data/mouth.js"></script><script src="data/sticker.js"></script><script src="data/gdetail1.js"></script><script src="data/gdetail2.js"></script>
+<script src="data/toeic.js"></script>
 <script src="data/standalone.js"></script><script src="app.js"></script>
 </body>
 </html>
