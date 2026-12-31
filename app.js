@@ -87,6 +87,8 @@ function sunny(text,mood){
 }
 let lastReact=0;
 function react(ok,name){const n=Date.now();if(n-lastReact<700)return;lastReact=n;const L=ok?PRAISE:OOPS;sunny(name==="love"?STKTXT.love[0]:L[Math.floor(Math.random()*L.length)],ok?"cheer":"oops");buddyFace(name||(ok?"yes":"oops"))}
+/* v10: clean theme, no mascot, stickers or animations */
+showStk=()=>{};buddyFace=()=>{};sunny=()=>{};react=()=>{};mascot=()=>"";
 
 /* ===================== state ===================== */
 const KEY="hellowork-v1";
@@ -150,7 +152,7 @@ function quiz(el,key,make,o){
 const opts3=(right,pool)=>{const o=shuffle([right,...shuffle([...new Set(pool.filter(x=>x!==right))]).slice(0,2)]);return [o,o.indexOf(right)]};
 
 /* ===================== nav ===================== */
-const NAV=[["path","My path"],["home","Journey"],["vocab","Vocabulary"],["grammar","Grammar"],["colloc","Collocations"],["reading","Reading"],["listening","Listening"],["pron","Pronunciation"],["speaking","Speaking"],["writing","Writing"],["toeic","TOEIC"],["test","Tests"]];
+const NAV=[["path","My path"],["home","Journey"],["vocab","Vocabulary"],["grammar","Grammar"],["colloc","Collocations"],["listening","Listening"],["speaking","Speaking"],["writing","Writing"],["toeic","TOEIC"],["test","Tests"]];
 $("nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-v="${n[0]}">${ic(n[0])}${n[1]}</a>`).join("");
 $("logo").innerHTML=mascot()+"Twinkle Study";
 $("heroMascot").innerHTML=mascot();$("buddyBtn").innerHTML=mascot();
@@ -725,7 +727,7 @@ Return ONLY JSON: {"fluency":0-10,"grammar":0-10,"vocabulary":0-10,"good":"one s
 
 /* ===================== writing practice ===================== */
 let wi=0,wT=null,wLeft=0;
-$("wTabs").onclick=e=>{const b=e.target.closest("[data-wtab]");if(!b)return;[...$("wTabs").children].forEach(x=>x.classList.toggle("on",x===b));$("wTest").hidden=b.dataset.wtab!=="test";$("wChat").hidden=b.dataset.wtab!=="chat"};
+$("wTabs").onclick=e=>{const b=e.target.closest("[data-wtab]");if(!b)return;[...$("wTabs").children].forEach(x=>x.classList.toggle("on",x===b));const t=b.dataset.wtab;$("wTest").hidden=t!=="test";$("wChat").hidden=t!=="chat";$("wPic").hidden=t!=="pic";$("wTr").hidden=t!=="tr"};
 function renderWList(){let last="";$("wList").innerHTML=WRI.map((w,i)=>{const h=w.k!==last?`<h4>${esc(w.k)}</h4>`:"";last=w.k;return h+`<button class="${i===wi?"on":""}" data-wi="${i}">${esc(w.t)}</button>`}).join("")}
 const YC=["#f0a500","#5f8fd6","#d94f7c"];
 function chartHtml(w){const mx=Math.max(...w.chart.flatMap(r=>r[1]));return `<div class="chartbox"><div class="legend" style="margin:0 0 6px">${w.cl.map((c,i)=>`<i style="background:${YC[i]}"></i> ${esc(c)}`).join(" &nbsp;")}</div>${w.chart.map(r=>`<div class="cr"><span>${esc(r[0])}</span><div class="cb">${r[1].map((v,i)=>`<i style="width:${v/mx*100}%;background:${YC[i]}" title="${esc(w.cl[i])}: ${v}%"></i>`).join("")}</div></div>`).join("")}<div class="muted">Values (%): ${w.chart.map(r=>esc(r[0])+" "+r[1].join(" / ")).join(" · ")}</div></div>`}
@@ -768,6 +770,73 @@ Score fairly for task completion, grammar, vocabulary and a polite work tone. Gi
  }catch(err){$("wResult").textContent=aiErr(err)}
  $("wSend").disabled=false;
 };
+
+
+/* ===================== writing: picture sentences + VI→EN ===================== */
+const WPI=(W.WPICS||[]).map(p=>({k:"pic",...p})).concat(SCE.map((s,i)=>({k:"scene",sc:i,t:s.t})));
+let wpi=0,tri=0,trj=0;
+WPI.forEach((p,i)=>NAMES["wp"+i]="Picture writing "+(i+1));
+async function aiWrite(el,task,ans,model){
+ if(!sample){el.insertAdjacentHTML("beforeend",`<p class="muted">${aiMissing()}</p>`);return null}
+ el.insertAdjacentHTML("beforeend",`<p class="muted" data-wait>Checking...</p>`);
+ try{const r=await askJSON(`You are a TOEIC Writing teacher for a Vietnamese learner aiming for TOEIC 800+. Be accurate and kind.
+Task: ${task}
+${model?"A good sample answer (other correct answers are fine too): "+model+"\n":""}Learner's answer:
+"""${ans}"""
+Return ONLY JSON: {"score":0-10,"comment":"one or two short sentences in simple English","errors":[{"wrong":"exact words from the answer","right":"correction","why":"short reason"${S.vi?',"vi":"lý do bằng tiếng Việt"':""}}],"better":"the learner's answer corrected and made natural, same idea"${S.vi?',"vi":"short Vietnamese summary"':""}}
+Score: 10 = correct, natural and fully does the task; take off points for grammar, word choice, spelling, missing required words or meaning that does not match. Up to 5 errors.`,{cache:false,modelTier:"default"});
+  el.querySelector("[data-wait]")?.remove();
+  const v=Math.max(0,Math.min(10,Math.round(Number(r.score)||0)));
+  const d=document.createElement("div");d.innerHTML=`<div class="score"><span>Score</span><b>${v}/10</b></div>`;
+  const P=(t,c)=>{const p=document.createElement("p");if(c)p.className=c;p.textContent=t;d.appendChild(p)};
+  if(r.comment)P(r.comment);
+  (r.errors||[]).forEach(x=>{const f=document.createElement("div");f.className="form";const s1=document.createElement("s");s1.style.color="var(--bad)";s1.textContent=x.wrong||"";const b=document.createElement("b");b.style.color="var(--ok)";b.textContent=" → "+(x.right||"");f.append(s1,b);if(x.why){const m=document.createElement("div");m.className="muted";m.textContent=x.why+(S.vi&&x.vi?" · "+x.vi:"");f.appendChild(m)}d.appendChild(f)});
+  if(r.better){const p=document.createElement("p");p.innerHTML="<b>Corrected:</b> ";p.append(r.better);d.appendChild(p)}
+  if(S.vi&&r.vi)P(r.vi,"vi");
+  el.appendChild(d);return v;
+ }catch(err){el.querySelector("[data-wait]")?.remove();el.insertAdjacentHTML("beforeend",`<p class="muted">${esc(aiErr(err))}</p>`);return null}
+}
+function renderWPic(){
+ $("wpList").innerHTML=WPI.map((p,i)=>`<button class="chip ${i===wpi?"on":""}" data-wpi="${i}">${p.k==="scene"?"Scene: "+esc(p.t):i+1}${S.scores["wp"+i]?" ✓":""}</button>`).join("");
+ const p=WPI[wpi];
+ const scene=p.k==="scene";const s=scene?SCE[p.sc]:null;
+ $("wpCard").innerHTML=`<span class="lvl">${scene?"Describe the picture · 3–5 sentences":"Write ONE sentence · use both words"}</span>
+ ${scene?`<div class="wscene" style="margin-top:10px"><svg viewBox="0 0 800 500" role="img" aria-label="${esc(s.t)}">${s.svg}</svg></div><p class="muted">Useful words: ${s.items.slice(0,8).map(x=>esc(x[0])).join(", ")}</p>`:`${picBig(p.pic)}<p>Words: <b>${esc(p.w[0])}</b> · <b>${esc(p.w[1])}</b> <span class="muted">(you can change the form: talk → talking)</span></p>`}
+ <textarea id="wpIn" style="min-height:${scene?150:80}px" placeholder="Write here..."></textarea>
+ <div class="row"><button id="wpCheck">Check</button><button class="ghost" id="wpNext">Next picture</button></div><div id="wpRes"></div>
+ ${scene?"":`<details class="model"><summary>Sample answer</summary><p>${esc(p.m)} ${spBtn(p.m)}</p><p class="vi">${esc(p.vi)}</p></details>`}`;
+ $("wpNext").onclick=()=>{wpi=(wpi+1)%WPI.length;renderWPic()};
+ $("wpCheck").onclick=async()=>{const a=$("wpIn").value.trim();const el=$("wpRes");el.innerHTML="";if(!a){el.innerHTML=`<p class="muted">Write your answer first.</p>`;return}
+  if(!scene){const n=norm(a).split(" ");const ok=p.w.map(w=>{const ws=norm(w).split(" ");return ws.every(x=>n.some(y=>y.startsWith(x.slice(0,Math.max(3,x.length-1)))))});el.innerHTML=`<div class="form">${p.w.map((w,i)=>`${ok[i]?"✓":"✗"} ${esc(w)}`).join(" · ")}</div>`}
+  $("wpCheck").disabled=true;log("wp");
+  const v=await aiWrite(el,scene?`Describe this picture of ${s.t.toLowerCase()} in 3–5 sentences. It shows: ${s.items.map(x=>x[0]).join(", ")}.`:`Write ONE sentence about a picture showing ${p.pic.join(" ")} (${p.m.replace(/\.$/,"")}), using the words "${p.w[0]}" and "${p.w[1]}".`,a,scene?"":p.m);
+  if(v!=null)setScore("wp"+wpi,v,10);$("wpCheck").disabled=false};
+}
+$("wpList").onclick=e=>{const b=e.target.closest("[data-wpi]");if(b){wpi=+b.dataset.wpi;renderWPic()}};
+const TRS=[...DIC.map((d,i)=>({t:"Listening lesson: "+d.t,s:d.s,src:"di",i})),...EVR.map((u,i)=>({t:"Everyday: "+u.t,s:u.p,src:"ev",i}))].filter(x=>x.s&&x.s.length&&x.s[0][1]);
+TRS.forEach((x,i)=>NAMES["tr"+i]="Translate: "+x.t);
+$("trSet").innerHTML=TRS.map((x,i)=>`<option value="${i}">${esc(x.t)}${S.scores["tr"+i]?" ✓":""}</option>`).join("");
+$("trSet").onchange=e=>{tri=+e.target.value;trj=0;renderTr()};
+let trTot=0,trN=0;
+function renderTr(){
+ const L=TRS[tri];const s=L.s[trj];if(trj===0){trTot=0;trN=0}
+ $("trSet").value=tri;
+ $("trCard").innerHTML=`<div class="row" style="justify-content:space-between"><span class="lvl">Sentence ${trj+1} of ${L.s.length}</span><span class="muted">${trN?`Average so far: ${Math.round(trTot/trN*10)/10}/10`:""}</span></div>
+ <p class="trvi">${esc(s[1])}</p>
+ <textarea id="trIn" style="min-height:70px" placeholder="Write it in English..."></textarea>
+ <div class="row"><button id="trCheck">Check</button><button class="ghost" id="trNext">${trj+1<L.s.length?"Next sentence":"Finish lesson"}</button></div><div id="trRes"></div>`;
+ $("trNext").onclick=()=>{if(trj+1<L.s.length){trj++;renderTr()}else{if(trN)setScore("tr"+tri,Math.round(trTot),trN*10);trj=0;tri=(tri+1)%TRS.length;renderTr()}};
+ $("trCheck").onclick=async()=>{const a=$("trIn").value.trim();const el=$("trRes");el.innerHTML="";if(!a){el.innerHTML=`<p class="muted">Write your answer first.</p>`;return}
+  $("trCheck").disabled=true;log("wp");
+  let v=null;
+  if(sample)v=await aiWrite(el,`Translate this Vietnamese sentence into natural English: "${s[1]}"`,a,s[0]);
+  if(v==null){const R=norm(s[0]).split(" "),A=new Set(norm(a).split(" "));v=Math.round(R.filter(x=>A.has(x)).length/R.length*10);el.insertAdjacentHTML("afterbegin",`<div class="score"><span>Words that match the sample</span><b>${v}/10</b></div>`)}
+  trTot+=v;trN++;
+  el.insertAdjacentHTML("beforeend",`<div class="form" style="font-weight:400">Sample: <b>${esc(s[0])}</b> ${spBtn(s[0])}</div>`);
+  $("trCheck").disabled=false;$("trCheck").hidden=true;
+  $("trCard").querySelector(".muted:not(#trRes .muted)").textContent=`Average so far: ${Math.round(trTot/trN*10)/10}/10`;
+ };
+}
 
 /* ===================== writing chat ===================== */
 const CTOP=["Anything","My workday","A problem at work","Talking to a client","My weekend","My goals","Social media","Asking for feedback","Planning a project","Job interview"];
@@ -960,10 +1029,10 @@ function renderTW(){
 
 /* ===================== my path ===================== */
 const STAGES=[
- {n:"Stage 1 · Foundation",lv:["A1"],weeks:4,can:"Say hello, introduce yourself, numbers, time, simple daily routines.",vi:"Chào hỏi, giới thiệu bản thân, số, giờ, kể việc hằng ngày đơn giản.",r:["pron","every","pron","speak"]},
- {n:"Stage 2 · Everyday and work talk",lv:["A1","A2"],weeks:6,can:"Talk about your work, ask for help, make plans, short emails.",vi:"Nói về công việc, nhờ giúp đỡ, hẹn lịch, viết email ngắn.",r:["every","read","speak","write"]},
- {n:"Stage 3 · Ready for TOEIC",lv:["A2","B1"],weeks:8,can:"Understand office talks and notices, talk to clients, learn every TOEIC part.",vi:"Nghe hiểu hội thoại, thông báo công sở, nói chuyện với khách, làm quen từng Part TOEIC.",r:["toeic","read","speak","write"]},
- {n:"Stage 4 · TOEIC practice",lv:["B1","B2"],weeks:4,can:"Do full practice tests with a timer, improve weak parts.",vi:"Làm đề thử có hẹn giờ, luyện lại phần còn yếu.",r:["toeic","toeic","speak","read"]}
+ {n:"Stage 1 · Foundation",lv:["A1"],weeks:4,can:"Say hello, introduce yourself, numbers, time, simple daily routines.",vi:"Chào hỏi, giới thiệu bản thân, số, giờ, kể việc hằng ngày đơn giản.",r:["trans","every","wpic","speak"]},
+ {n:"Stage 2 · Everyday and work talk",lv:["A1","A2"],weeks:6,can:"Talk about your work, ask for help, make plans, short emails.",vi:"Nói về công việc, nhờ giúp đỡ, hẹn lịch, viết email ngắn.",r:["every","trans","speak","wpic"]},
+ {n:"Stage 3 · Ready for TOEIC",lv:["A2","B1"],weeks:8,can:"Understand office talks and notices, talk to clients, learn every TOEIC part.",vi:"Nghe hiểu hội thoại, thông báo công sở, nói chuyện với khách, làm quen từng Part TOEIC.",r:["toeic","wpic","speak","write"]},
+ {n:"Stage 4 · TOEIC practice",lv:["B1","B2"],weeks:4,can:"Do full practice tests with a timer and work on weak parts. Goal: TOEIC 800+.",vi:"Làm đề thử có hẹn giờ, luyện lại phần còn yếu. Mục tiêu: TOEIC 800+.",r:["toeic","toeic","wpic","speak"]}
 ];
 const TOEICDIC=/TOEIC/;
 function buildPath(){
@@ -976,21 +1045,22 @@ function buildPath(){
   read:bylv(ALLR,r=>r.l).map(i=>[i,ALLR[i].l]),every:EVR.map((u,i)=>[i]),speak:bylv(SCN,s=>s.l||"A2").map(i=>[i,SCN[i].l||"A2"]),
   write:WRI.map((w,i)=>[i,/TOEIC/.test(w.k+w.x)?"B1":"A2"]).sort((a,b)=>LVN[a[1]]-LVN[b[1]]||a[0]-b[0]),
   pron:IPA.flatMap((g,gi_)=>g.s.map((s,i)=>[gi_+"."+i,s[0]])),
+  wpic:WPI.map((_,i)=>[i,"x"]),trans:TRS.map((_,i)=>[i,"x"]),
   toeic:[]};
  TOE.forEach((t,s)=>{[1,2,3,4,5,6,7].forEach(p=>Q.toeic.push({s,m:p<=4?"L":"R",p}));Q.toeic.push({s,m:"S"},{s,m:"W"})});
- const take=(k,lvs)=>{const q=Q[k];if(!q.length)return null;if(!lvs||k==="every"||k==="pron"||k==="toeic")return q.shift();const j=q.findIndex(x=>lvs.includes(x[1]));return j<0?null:q.splice(j,1)[0]};
+ const take=(k,lvs)=>{const q=Q[k];if(!q.length)return null;if(!lvs||["every","pron","toeic","wpic","trans"].includes(k))return q.shift();const j=q.findIndex(x=>lvs.includes(x[1]));return j<0?null:q.splice(j,1)[0]};
  const days=[];let tset=0;
  STAGES.forEach((st,si_)=>{for(let w=0;w<st.weeks;w++){for(let d=0;d<6;d++){
   const day={st:si_,w,t:[]};
   if(d===5){day.test=1;if(si_===3&&tset<TOE.length){day.t.push({k:"full",s:tset++})}else day.t.push({k:"weekly"})}
   else{["vocab","grammar","listen"].forEach(k=>{const x=take(k,st.lv);if(x)day.t.push({k,i:x[0]})});
-   const rk=st.r[(w*5+d)%4];const x=take(rk,st.lv)||take("every");if(x)day.t.push(x.s!=null?Object.assign({k:"toeic"},x):{k:x.length===1?"every":rk,i:x[0]});
+   const rk=st.r[(w*5+d)%4];let x=take(rk,st.lv),kk=rk;if(!x){x=take("every");kk="every"}if(x)day.t.push(x.s!=null?Object.assign({k:"toeic"},x):{k:kk,i:x[0]});
    if(!day.t.length)day.t.push({k:"every",i:0})}
   days.push(day)}}});
  return days;
 }
 const PATH=buildPath();
-const TKI={vocab:"vocab",grammar:"grammar",listen:"listening",every:"vocab",pron:"pron",read:"reading",speak:"speaking",write:"writing",toeic:"toeic",weekly:"test",full:"toeic"};
+const TKI={wpic:"writing",trans:"writing",vocab:"vocab",grammar:"grammar",listen:"listening",every:"vocab",pron:"pron",read:"reading",speak:"speaking",write:"writing",toeic:"toeic",weekly:"test",full:"toeic"};
 function tTitle(t){
  switch(t.k){case "vocab":return ["Words: "+TOP[t.i].t,"Learn the words, listen, then do the quiz."];
  case "grammar":return ["Grammar: "+ALLG[t.i].t,"Read the 4 steps, then do the practice."];
@@ -1000,6 +1070,8 @@ function tTitle(t){
  case "read":return ["Reading: "+ALLR[t.i].t,"Read, tap new words, answer the questions."];
  case "speak":return ["Speaking: "+SCN[t.i].t,"Talk with Emma for 5 turns, then get feedback."];
  case "write":return ["Writing: "+WRI[t.i].t,"Write, then send for a score."];
+ case "wpic":{const p=WPI[t.i];return [p.k==="scene"?"Writing: describe "+p.t.toLowerCase():"Writing: picture sentence "+(t.i+1),"Look at the picture, write, then check your score."]}
+ case "trans":return ["Translate: "+TRS[t.i].t.replace(/^.*?: /,""),"Write each Vietnamese sentence in English."];
  case "toeic":{const T=TOE[t.s].t;return [`TOEIC ${T}: `+(t.m==="S"?"Speaking":t.m==="W"?"Writing":PARTS[t.p]),"Practice this part of the test."]}
  case "full":return ["TOEIC "+TOE[t.s].t+": full mini test","40 minutes, all 7 parts. Do it in one go."];
  default:return ["Weekly review test","Mixed test of this week's skills."]}
@@ -1009,7 +1081,7 @@ function tDone(t,d,j){
  if(S.pdone[tid(d,j)])return true;
  const sc=k=>!!S.scores[k];
  switch(t.k){case "vocab":return sc("vl"+t.i);case "grammar":return sc("gr"+t.i)||sc("gx"+t.i);case "listen":return sc("di"+t.i)||sc("lg"+t.i)||sc("lc"+t.i);
- case "every":return sc("ev"+t.i)||sc("eq"+t.i);case "read":return sc("re"+t.i);case "toeic":return t.m==="L"||t.m==="R"?sc("ts"+t.s+"p"+t.p):false;case "full":return sc("ts"+t.s+"full")}
+ case "every":return sc("ev"+t.i)||sc("eq"+t.i);case "wpic":return sc("wp"+t.i);case "trans":return sc("tr"+t.i);case "read":return sc("re"+t.i);case "toeic":return t.m==="L"||t.m==="R"?sc("ts"+t.s+"p"+t.p):false;case "full":return sc("ts"+t.s+"full")}
  return false;
 }
 const dayDone=d=>PATH[d].t.every((t,j)=>tDone(t,d,j));
@@ -1026,6 +1098,8 @@ function openTask(d,j){
  case "pron":location.hash="#pron";{const b=$("prTabs").querySelector('[data-pt="ipa"]');b&&b.click();const c=$("ipaBox").querySelector(`[data-ipa="${t.i}"]`);c&&c.click()}break;
  case "read":rLv="";ri=t.i;renderReading();location.hash="#reading";break;
  case "speak":sLv="";si=t.i;renderScen();location.hash="#speaking";break;
+ case "wpic":location.hash="#writing";{const b=$("wTabs").querySelector('[data-wtab="pic"]');b&&b.click()}wpi=t.i;renderWPic();break;
+ case "trans":location.hash="#writing";{const b=$("wTabs").querySelector('[data-wtab="tr"]');b&&b.click()}tri=t.i;trj=0;renderTr();break;
  case "write":wi=t.i;{const b=$("wTabs").querySelector('[data-wtab="test"]');b&&b.click()}renderW();location.hash="#writing";break;
  case "toeic":tsI=t.s;tsM=t.m;tsP=t.p||1;tsq=0;twq=0;location.hash="#toeic";renderToeic();break;
  case "full":tsI=t.s;tsM="F";location.hash="#toeic";renderToeic();break;
@@ -1058,7 +1132,7 @@ $("backPath").onclick=()=>{location.hash="#path"};
 
 /* ===================== boot ===================== */
 fillIcons();applyVi();
-renderWords();renderEvery();renderPics();renderGrammar();renderColl();renderReading();renderListen();renderIPA();renderPron();renderScen();renderW();renderChatTopics();resetChat();renderTestChips();startTest();renderToeic();
+renderWords();renderEvery();renderPics();renderGrammar();renderColl();renderReading();renderListen();renderIPA();renderPron();renderScen();renderW();renderChatTopics();resetChat();renderTestChips();startTest();renderToeic();renderWPic();renderTr();
 route();
 setTimeout(()=>{const h=new Date().getHours(),st=streak();if(h>=22||h<5){showStk("sleepy");buddyFace("sleepy",3000)}else if(st>=2&&S.stkDay!==today()){showStk("streak",st+" "+STKTXT.streak[0]);S.stkDay=today();save()}else{buddyFace("hi",2500)}sunny(curView==="home"?"Hi! I'm Sunny. Tap me any time for a tip.":TIPS[curView],"tip")},1200);
 

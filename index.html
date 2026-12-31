@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twinkle Study</title>
-<meta name="claude:search" content="Twinkle Study: a cheerful self-study English website for office communication, from beginner (A1) to B2, in sunny yellow with soft pink and blue accents, rounded cute fonts and a fluffy yellow cat mascot called Sunny who pops up with stickers that react to your answers and scores. A learning journey page records what you learn in each skill every day, compares today with yesterday and this week with last week, and shows a heatmap and a winding road of milestones. Sections: a 820-word list with word families and levels A1 to B2, everyday activity phrases, a picture dictionary with numbered scene drawings, 74 grammar units with typed exercises and find-the-mistake, collocations with English and Vietnamese meanings, reading with tap-a-word meanings and My words, listening with dictation, gap-fill and choose-the-sentence, pronunciation with an IPA chart and microphone check, voice conversation with an AI colleague, TOEIC style writing with AI scoring and a chat bot, and level tests per skill. Similar to a language learning app with flashcards, quizzes and dictation. Grammar units explain each point step by step for beginners: when to use it, how to make it, clue words, common mistakes and a Vietnamese explanation. Pronunciation shows an animated mouth video for each of the 44 sounds.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<meta name="claude:search" content="Twinkle Study: a clean, professional self-study English website for workplace communication and the TOEIC test, from beginner (A1) to B2. A left sidebar leads to a guided day-by-day path, vocabulary with a local PDF book reader, grammar, collocations, reading, listening, pronunciation, speaking and writing practice, original TOEIC 4-skill practice sets, tests and a progress journal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fffbea;--y:#ffe27a;--y2:#fff3c4;--y3:#ffd23f;--pink:#ffd9e3;--blue:#d8ecff;--ink:#3b2f2a;--soft:#7a6656;--acc:#ffc93c;--accink:#3b2f2a;--pk:#d94f7c;--bacc:#2f6fc4;--card:#fff;--line:#f4e3ad;--ok:#1f8f5f;--bad:#d23a55;--shadow:0 8px 24px #c99a1a22}
 :root[data-theme=dark]{color-scheme:dark;--bg:#1d1913;--y:#4a3c14;--y2:#2c2517;--y3:#ffd23f;--pink:#4a2c38;--blue:#22344d;--ink:#fbf3df;--soft:#cdbb9d;--acc:#ffc93c;--accink:#2a2212;--pk:#ff8db0;--bacc:#8cc0ff;--card:#28221a;--line:#463a22;--ok:#6ad3a0;--bad:#ff8a9b;--shadow:0 8px 24px #0006}
@@ -266,6 +266,77 @@ details.model{margin-top:12px}details.model summary{cursor:pointer;font-weight:7
 #tsMic.live{background:var(--bad);color:#fff}
 ul.links li{margin:4px 0}
 @media(max-width:600px){.ptask{grid-template-columns:auto 1fr auto}.ptask .pic{display:none}}
+/* ===== clean professional theme (v10) ===== */
+:root,:root[data-theme=light]{color-scheme:light;--bg:#f6f7f9;--y:#ffffff;--y2:#f1f5f9;--y3:#2563eb;--pink:#eef2ff;--blue:#eff6ff;--ink:#111827;--soft:#6b7280;--acc:#2563eb;--accink:#fff;--pk:#2563eb;--bacc:#1d4ed8;--card:#fff;--line:#e5e7eb;--ok:#15803d;--bad:#dc2626;--shadow:0 1px 3px #0000001a}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1115;--y:#171a21;--y2:#1f2430;--y3:#60a5fa;--pink:#1e2537;--blue:#1b2638;--ink:#e5e7eb;--soft:#9ca3af;--acc:#3b82f6;--accink:#fff;--pk:#60a5fa;--bacc:#93c5fd;--card:#171a21;--line:#2a303c;--ok:#4ade80;--bad:#f87171;--shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1115;--y:#171a21;--y2:#1f2430;--y3:#60a5fa;--pink:#1e2537;--blue:#1b2638;--ink:#e5e7eb;--soft:#9ca3af;--acc:#3b82f6;--accink:#fff;--pk:#60a5fa;--bacc:#93c5fd;--card:#171a21;--line:#2a303c;--ok:#4ade80;--bad:#f87171;--shadow:none}}
+*,*::before,*::after{animation:none!important;transition:none!important}
+body{font:15px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;font-weight:400}
+h1,h2,h3,.ttime,.score b,.logo{font-family:Inter,"Segoe UI",system-ui,sans-serif!important;letter-spacing:-.01em}
+h1{font-size:clamp(26px,3.4vw,34px);font-weight:700}h2{font-size:clamp(21px,2.4vw,26px);font-weight:700}h3{font-size:17px;font-weight:600}
+b,strong{font-weight:600}
+.band{padding:clamp(18px,3vw,32px) clamp(16px,3vw,36px)}.band[style*="background"]{background:transparent!important}
+.wrap{max-width:1100px}
+.card,.road{border-radius:12px;border:1px solid var(--line);box-shadow:none}
+button,.btn{border-radius:8px;font-weight:600;min-height:40px;padding:8px 16px}
+button.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button.soft{background:var(--blue);color:var(--bacc)}
+.sp{border-radius:8px;background:var(--blue)}
+.chip{border-radius:8px;border:1px solid var(--line);font-weight:500;min-height:36px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.tabs{border-radius:10px;background:var(--y2);padding:4px;gap:2px}.tabs button{border-radius:8px;font-weight:500;min-height:36px;padding:6px 14px}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0000001f}
+.opt{border:1px solid var(--line);background:var(--card);border-radius:8px;font-weight:500}
+.opt.right{background:var(--ok);border-color:var(--ok)}.opt.wrong{background:var(--bad);border-color:var(--bad)}
+.score{border-radius:10px;background:var(--y2)}.score b{font-size:24px;color:var(--ink)}
+.score[hidden]{display:none}
+.form{border-radius:8px;font-weight:500}
+.lvl{border-radius:6px;font-weight:600;background:var(--y2);border:1px solid var(--line);color:var(--soft)}
+.q{border-bottom:1px solid var(--line)}
+.sechead .bub{width:40px;height:40px;border-radius:10px;background:var(--blue);color:var(--bacc)}.sechead .bub svg{width:22px;height:22px}
+svg.icon [fill^="#"],.bub svg [fill^="#"]{fill:none}
+.hero{background:none}.herog{grid-template-columns:minmax(0,1fr)}
+.hmas,.road,.buddy,.stk,.logo svg,#heroMascot{display:none!important}
+.ptask{border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.ptask .pic svg{width:22px;height:22px}
+.pchk{border:1.5px solid var(--line)}
+.pdays button{border-radius:6px;border:1px solid var(--line)}.pdays button.tst{border-color:var(--soft)}
+.pdays button.cur{outline:2px solid var(--acc)}.pdays button.sel{box-shadow:0 0 0 2px var(--ink)}
+.pbar{height:6px}.tpic{background:var(--y2);border-radius:10px}
+.tread,.tinfo{border-radius:8px}.tph{border-top:1px solid var(--line)}
+.mvbox,.reslinks{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important}
+.gd-n{background:var(--blue)!important;color:var(--bacc)}
+.heat i.h1{background:#dbeafe!important}.heat i.h2{background:#93c5fd!important}.heat i.h3{background:#3b82f6!important}.heat i.h4{background:#1d4ed8!important}
+.testhist i{background:var(--acc)}
+.wkbars .tw{background:var(--acc)!important}.wkbars .lw{background:#cbd5e1!important}
+.bigmic{border-radius:50%}
+/* navigation: left sidebar */
+header{background:var(--card);box-shadow:none;border-bottom:1px solid var(--line)}
+.logo{font-size:18px;font-weight:700;gap:10px}
+.logo::before{content:"TS";display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--acc);color:#fff;font-size:13px;font-weight:700}
+nav a{border-radius:8px;background:transparent!important;font-weight:500;font-size:14.5px;color:var(--ink);min-height:38px;padding:6px 10px}
+nav a svg{width:19px;height:19px;color:var(--soft)}
+nav a.on{background:var(--blue)!important;color:var(--bacc);box-shadow:none}nav a.on svg{color:var(--bacc)}
+nav a:hover{background:var(--y2)!important}
+@media(min-width:900px){
+ header{position:fixed;left:0;top:0;bottom:0;width:232px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto;z-index:20}
+ .top{flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:20px 12px;gap:18px;max-width:none;min-height:100%}
+ .logo{margin:0 6px}
+ nav{flex-direction:column;flex-wrap:nowrap;gap:2px;order:2}
+ .top .vt{order:3;margin:auto 8px 0;padding-top:12px;border-top:1px solid var(--line)}
+ body{padding-left:232px}
+ .backpath{left:248px}
+}
+.ptask .pic{border:0!important;background:none!important;width:auto!important;height:auto!important;padding:0}
+.wscene svg{width:100%;height:auto;border-radius:10px;display:block}
+.trvi{font-size:19px;font-weight:600;margin:6px 0 10px}
+@media(min-width:900px){
+}
+@media(max-width:899px){
+ .top{padding:8px 14px}
+ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}nav::-webkit-scrollbar{display:none}
+ nav a{white-space:nowrap;flex:none}
+}
 </style>
 </head>
 <body>
@@ -276,7 +347,8 @@ ul.links li{margin:4px 0}
  <div class="sechead"><div class="bub" data-ic="path"></div><h2>My path: from zero to TOEIC</h2></div>
  <p>Not sure where to start? Start here. Each day gives you 3–4 short tasks in the right order: words, grammar, listening and one more skill. Every 6th day is a test day. In about 5 months you go from A1 to TOEIC practice tests.</p>
  <p class="vi">Không biết bắt đầu từ đâu? Bắt đầu ở đây. Mỗi ngày web giao 3–4 bài ngắn theo đúng thứ tự: từ vựng, ngữ pháp, nghe và 1 kỹ năng khác. Cứ 6 ngày có 1 ngày kiểm tra. Khoảng 5 tháng là đi từ A1 đến luyện đề TOEIC.</p>
- <p class="muted">Tip: turn on Vietnamese hints (top right) to read this guide in Vietnamese.</p>
+ <div class="card" style="margin:10px 0"><b>Your goal: TOEIC 800+</b><p class="muted" style="margin:4px 0 0">800 is about level B2 (ETS: Listening 400+, Reading 385+). Starting from A1, 30–40 minutes a day is not enough to reach 800 in 5 months. Study 60–90 minutes a day: do the day's tasks, then extra TOEIC practice and the 600 TOEIC words.</p><p class="vi" style="margin:4px 0 0">800 điểm tương đương trình độ B2 (ETS: Listening từ 400, Reading từ 385). Từ A1, học 30–40 phút/ngày thì 5 tháng chưa đủ để lên 800. Nên học 60–90 phút/ngày: làm bài của ngày, rồi luyện thêm TOEIC và 600 từ vựng TOEIC.</p></div>
+ <p class="muted">Tip: turn on Vietnamese hints (in the menu) to read this guide in Vietnamese.</p>
  <div class="card ptoday" id="pToday"></div>
  <h3 style="margin-top:20px">Your 4 stages</h3><p class="muted" id="pSum"></p>
  <div class="grid pstages" id="pStages"></div>
@@ -315,13 +387,13 @@ ul.links li{margin:4px 0}
    <h2>This week vs last week</h2>
    <p class="muted" id="wkSum"></p>
    <div id="cmpWeek"></div>
-   <div class="legend"><i style="background:#c9bba5"></i> last week <i style="background:var(--y3);margin-left:10px"></i> this week</div>
+   <div class="legend"><i style="background:#cbd5e1"></i> last week <i style="background:var(--acc);margin-left:10px"></i> this week</div>
   </div>
   <div class="card">
    <h2>Study days</h2>
    <p class="muted">The last 12 weeks. Darker means more points that day.</p>
    <div class="heat" id="heat"></div>
-   <div class="legend">Less <i style="background:var(--y2)"></i><i style="background:#ffe9a3"></i><i style="background:#ffd23f"></i><i style="background:#f0a500"></i><i style="background:#c97a00"></i> More</div>
+   <div class="legend">Less <i style="background:var(--y2)"></i><i style="background:#dbeafe"></i><i style="background:#93c5fd"></i><i style="background:#3b82f6"></i><i style="background:#1d4ed8"></i> More</div>
    <h3 style="margin-top:18px">Test results</h3>
    <div id="testHist"></div>
   </div>
@@ -337,6 +409,7 @@ ul.links li{margin:4px 0}
 
 <section class="view" id="v-vocab"><div class="band"><div class="wrap">
  <div class="sechead"><div class="bub" data-ic="vocab"></div><h2>Vocabulary</h2></div>
+ <div class="card row" style="justify-content:space-between;margin:8px 0 14px"><div><b>600 TOEIC words</b><div class="muted">Topic lists with exercises, made for your TOEIC goal.</div></div><a class="btn" href="https://claude.ai/artifact/6Fe5YMstnbiGTSJc5qEQig" target="_blank" rel="noopener" style="text-decoration:none">Open 600 TOEIC words</a></div>
  <div class="tabs" id="vTabs"><button class="on" data-vtab="list"><span data-ic="list"></span>Word list</button><button data-vtab="every"><span data-ic="sun"></span>Everyday activities</button><button data-vtab="pics"><span data-ic="image"></span>Picture dictionary</button><button data-vtab="my"><span data-ic="heart"></span>My words</button><button data-vtab="books"><span data-ic="book"></span>My books (PDF)</button></div>
  <div id="vList">
   <p>Each word shows its family: noun (n), verb (v), adjective (adj), adverb (adv). Choose a level and a topic, tap the speaker to listen, and mark the words you know.</p>
@@ -428,8 +501,19 @@ ul.links li{margin:4px 0}
 
 <section class="view" id="v-writing"><div class="band"><div class="wrap">
  <div class="sechead"><div class="bub" data-ic="writing"></div><h2>Writing</h2></div>
- <div class="tabs" id="wTabs"><button class="on" data-wtab="test"><span data-ic="pencil"></span>Writing practice</button><button data-wtab="chat"><span data-ic="speaking"></span>Chat with Alex</button></div>
- <div id="wTest">
+ <div class="tabs" id="wTabs"><button class="on" data-wtab="pic">Picture sentences</button><button data-wtab="tr">Vietnamese → English</button><button data-wtab="test">Emails &amp; essays</button><button data-wtab="chat">Chat with Alex</button></div>
+ <div id="wPic">
+  <p>Look at the picture and write a sentence, like TOEIC Writing questions 1–5. Use both words. Then tap <b>Check</b>: the AI gives a score out of 10 and corrects your mistakes.</p>
+  <p class="vi">Nhìn tranh, viết 1 câu có dùng cả 2 từ cho sẵn (giống câu 1–5 đề TOEIC Writing). Bấm Check để AI chấm điểm và sửa lỗi.</p>
+  <div class="chips" id="wpList"></div><div class="card" id="wpCard"></div>
+ </div>
+ <div id="wTr" hidden>
+  <p>Read the Vietnamese sentence and write it in English. Then tap <b>Check</b> to see your score and corrections.</p>
+  <p class="vi">Đọc câu tiếng Việt rồi viết lại bằng tiếng Anh. Bấm Check để xem điểm và lỗi sai.</p>
+  <div class="row"><label class="muted" for="trSet">Lesson</label><select id="trSet" style="max-width:420px"></select></div>
+  <div class="card" id="trCard" style="margin-top:12px"></div>
+ </div>
+ <div id="wTest" hidden>
   <div class="side">
    <div class="list" id="wList"></div>
    <div class="card">
@@ -459,7 +543,7 @@ ul.links li{margin:4px 0}
  <div class="card" style="margin-top:14px" id="tBody"></div>
 </div></div></section>
 </main>
-<footer class="band"><p class="note" style="margin:0 auto">Lessons, pictures and Sunny the cat are made for this site, following the topics of the study books in this project. For the book's own grammar exercises, see the Grammar in Use unit shown in each grammar lesson.</p><p class="note" id="saveNote" style="margin:4px auto 0"></p></footer>
+<footer class="band"><p class="note" style="margin:0 auto">Lessons and practice questions are written for this site, following the topics of the study books in this project. For the book's own grammar exercises, see the Grammar in Use unit shown in each grammar lesson.</p><p class="note" id="saveNote" style="margin:4px auto 0"></p></footer>
 <div class="stk" id="stk" role="status" aria-live="polite"></div><div class="buddy" id="buddy"><div class="bt" id="buddyTalk" role="status" aria-live="polite"></div><button class="bb" id="buddyBtn" aria-label="Sunny the cat: tap for a tip"></button></div>
 
 <script src="data/noto.js"></script>
@@ -481,7 +565,7 @@ ul.links li{margin:4px 0}
 <script src="data/dict3.js"></script>
 <script src="data/texts.js"></script>
 <script src="data/more.js"></script><script src="data/mouth.js"></script><script src="data/sticker.js"></script><script src="data/gdetail1.js"></script><script src="data/gdetail2.js"></script>
-<script src="data/toeic.js"></script>
+<script src="data/toeic.js"></script><script src="data/wpics.js"></script>
 <script src="data/standalone.js"></script><script src="app.js"></script>
 </body>
 </html>
